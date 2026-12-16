@@ -1,0 +1,63 @@
+name: render
+on:
+  workflow_dispatch:
+    inputs:
+      chunks:
+        description: number of parallel chunks (fixed at 6 for the Raktabija demo)
+        default: '6'
+permissions:
+  contents: write
+env:
+  REL: raktabija-demo
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    steps:
+      - name: make sure the demo release exists
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: gh release view $REL -R ${{ github.repository }} || gh release create $REL --prerelease --target ${{ github.sha }} -t "Raktabija demo" -n "15-second look demo" -R ${{ github.repository }}
+  chunk:
+    needs: prep
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        i: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20, cache: npm}
+      - run: npm ci
+      - name: render chunk
+        run: |
+          TOTAL=450; N=6; I=${{ matrix.i }}
+          A=$(( I * TOTAL / N )); B=$(( (I + 1) * TOTAL / N - 1 ))
+          npx remotion render src/index.ts Raktabija demo_chunk_$(printf %02d $I).mp4 --frames=$A-$B --muted --crf=14 --concurrency=2
+      - name: upload chunk
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          for t in 1 2 3 4 5; do gh release upload $REL demo_chunk_*.mp4 --clobber -R ${{ github.repository }} && break; sleep 10; done
+  join:
+    needs: chunk
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: download chunks
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          mkdir chunks
+          gh release download $REL -p 'demo_chunk_*.mp4' -D chunks -R ${{ github.repository }}
+          ls chunks
+      - name: join and mix audio
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg
+          ls chunks | sort | sed 's/^/file chunks\//' > list.txt
+          ffmpeg -v error -f concat -safe 0 -i list.txt -c copy video.mp4
+          ffmpeg -v error -i video.mp4 -i public/vo.mp3 -i public/music.flac -i public/sfx.flac \
+            -filter_complex "[1:a][2:a][3:a]amix=inputs=3:normalize=0:duration=longest,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]" \
+            -map 0:v -map "[a]" -c:v libx264 -crf 18 -preset slow -pix_fmt yuv420p -c:a aac -b:a 192k -t 15 -movflags +faststart raktabija_demo_1080p.mp4
+          ffmpeg -v error -i raktabija_demo_1080p.mp4 -vf scale=1280:720:flags=lanczos -c:v libx264 -crf 22 -preset slow -c:a copy -movflags +faststart raktabija_demo_720p.mp4
+          ls -la *.mp4
+      - name: upload the demo
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: gh release upload $REL raktabija_demo_1080p.mp4 raktabija_demo_720p.mp4 --clobber -R ${{ github.repository }}

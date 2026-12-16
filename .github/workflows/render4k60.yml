@@ -1,0 +1,68 @@
+name: render-4k60
+# Full Raktabija video at 3840x2160, 60 fps. 40 parallel chunks, then one join job.
+# Audio is the finished levelled mix in public/mix.flac (made by tools/level_mix.py), so the join only muxes.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+env:
+  REL: raktabija-4k60
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    steps:
+      - name: make sure the release exists
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: gh release view $REL -R ${{ github.repository }} || gh release create $REL --prerelease --target ${{ github.sha }} -t "Raktabija 4K 60fps" -n "full video, 4K 60fps" -R ${{ github.repository }}
+  chunk:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        i: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20, cache: npm}
+      - run: npm ci
+      - name: render chunk
+        run: |
+          TOTAL=$(npx remotion compositions src/index.ts 2>/dev/null | awk '$1=="Raktabija60"{print $4}')
+          echo "total frames: $TOTAL"
+          N=40; I=${{ matrix.i }}
+          A=$(( I * TOTAL / N )); B=$(( (I + 1) * TOTAL / N - 1 ))
+          npx remotion render src/index.ts Raktabija60 rk_chunk_$(printf %02d $I).mp4 --scale=2 --frames=$A-$B --muted --crf=18 --concurrency=1
+      - name: check the chunk has no broken frames
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg
+          ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames,width,height,r_frame_rate -of csv=p=0 rk_chunk_*.mp4
+      - name: upload chunk
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          for t in 1 2 3 4 5; do gh release upload $REL rk_chunk_*.mp4 --clobber -R ${{ github.repository }} && break; sleep 15; done
+  join:
+    needs: chunk
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: download chunks
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          mkdir chunks
+          gh release download $REL -p 'rk_chunk_*.mp4' -D chunks -R ${{ github.repository }}
+          ls chunks | wc -l
+      - name: join and add the levelled mix
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg
+          ls chunks | sort | sed 's/^/file chunks\//' > list.txt
+          ffmpeg -v error -f concat -safe 0 -i list.txt -i public/mix.flac -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -shortest -movflags +faststart raktabija_4k60.mp4
+          ls -la raktabija_4k60.mp4
+          ffmpeg -v error -i raktabija_4k60.mp4 -vf scale=1920:1080:flags=lanczos -r 60 -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p -c:a copy -movflags +faststart raktabija_1080p60.mp4
+      - name: upload the video (split if over the 2 GB asset limit)
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          F=raktabija_4k60.mp4
+          if [ $(stat -c %s $F) -gt 2000000000 ]; then split -b 1900M -d $F $F.part; gh release upload $REL $F.part* --clobber -R ${{ github.repository }}; else gh release upload $REL $F --clobber -R ${{ github.repository }}; fi
+          gh release upload $REL raktabija_1080p60.mp4 --clobber -R ${{ github.repository }}
