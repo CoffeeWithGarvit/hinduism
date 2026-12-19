@@ -1,11 +1,12 @@
 import React from 'react';
 import {Stage} from '../kit/Stage';
+import {MStage} from './bh';
 import {Figure, C, Halo} from '../kit/chars';
 import {Particles, Ring, Sword, Mace, Clouds, Hills, Ground, Manuscript, Tree} from '../kit/props';
 import {Jackal} from '../kit/rkkit';
 import {poly, circ, ell, ribbon, bez, P} from '../kit/geo';
 import {cue} from '../lib/time';
-import {ramp, out, pop, mix, lin, clamp, hash} from '../lib/anim';
+import {ramp, out, pop, mix, lin, clamp, hash, lerpColor} from '../lib/anim';
 import {SceneDef, ck, Stream} from './common';
 import {Runner, Hand, Ridge, shake, addShake, Dust, Snags} from './bh';
 import {COL, Shiva, Vrika, Narada, Vishnu, Brahma, Mohini, God, Ravana, Bana, handAt, headAt, AshFlow, Puff, FilmStrip, Road} from '../kit/bhkit';
@@ -31,7 +32,7 @@ const A1: SceneDef = {a: 5, render: (f, s0, s1) => {
   const k = out(f, gi, hi + 10);
   const cam = ck(f, [[s0, {z: 1.15, x: 1300, y: 520}], [gi, {z: 0.95, x: 960, y: 540}], [mo, {z: 1.0, x: 980, y: 520}], [s1 + 10, {z: 1.08, x: 1100, y: 500}]]);
   return (
-    <Stage f={f} mood="heaven" cam={cam} rings={{x: 960, y: 420}} lights={[{x: 560, y: 420, r: 420, c: '#ffd77a', k: 0.4 + 0.6 * ramp(f, sh - 6, sh + 6)}, {x: dp[0], y: dp[1], r: 300, c: '#ff5a1e', k: 0.2 + 0.8 * k}]}>
+    <MStage f={f} mood="heaven" cam={cam} rings={{x: 960, y: 420}} lights={[{x: 560, y: 420, r: 420, c: '#ffd77a', k: 0.4 + 0.6 * ramp(f, sh - 6, sh + 6)}, {x: dp[0], y: dp[1], r: 300, c: '#ff5a1e', k: 0.2 + 0.8 * k}]}>
       <Hills y={800} amp={100} col="#5f411f" f={f} seed={2} />
       {GROUND(960, '#3e2a14')}
       <Shiva x={560} y={960} s={0.95} f={f} aR={aS} halo={0.6 + 0.4 * ramp(f, sh - 6, sh + 6)} />
@@ -40,7 +41,7 @@ const A1: SceneDef = {a: 5, render: (f, s0, s1) => {
       <Glow x={dp[0]} y={dp[1]} r={80} k={k * (0.8 + 0.2 * Math.sin(f / 4))} col="#ff7a2a" />
       <Ring x={dp[0]} y={dp[1]} r={260} k={lin(f, hi, hi + 24)} col="#ffb060" />
       <Particles f={f} col="#ffd36b" n={22} o={0.5} speed={20} size={3} seed={61} />
-    </Stage>
+    </MStage>
   );
 }};
 
@@ -50,7 +51,7 @@ const A2: SceneDef = {a: 6, render: (f, s0, s1) => {
   const tear = (t: number) => out(f, t + 12, t + 34);
   const cam = ck(f, [[s0, {z: 1.0, x: 960, y: 520}], [bh, {z: 1.05, x: 960, y: 540}], [s1 + 10, {z: 1.25, x: 960, y: 560}]]);
   const card = (x: number, t: number, kid: React.ReactNode, i: number) => {
-    const inK = out(f, t - 8, t + 6), tk = tear(t);
+    const inK = out(f, t - 8, t + 6), tk = out(f, t + 30, t + 60);
     if (inK <= 0.01 || tk >= 0.99) return null;
     return (
       <g key={i} opacity={1 - tk} transform={`translate(${x + 120 * tk * (i ? 1 : -1)} ${380 + 600 * tk * tk}) rotate(${(i ? 1 : -1) * (6 + 40 * tk)}) scale(${pop(f, t - 8, 12)})`}>
@@ -60,15 +61,15 @@ const A2: SceneDef = {a: 6, render: (f, s0, s1) => {
     );
   };
   return (
-    <Stage f={f} mood="dawn" cam={cam} rings={{x: 960, y: 480}} lights={[{x: 960, y: 640, r: 460, c: '#fff0c0', k: 0.3 + 0.8 * ramp(f, bh - 6, bh + 10)}]}>
+    <MStage f={f} mood="dawn" cam={cam} rings={{x: 960, y: 480}} lights={[{x: 960, y: 640, r: 460, c: '#fff0c0', k: 0.3 + 0.8 * ramp(f, bh - 6, bh + 10)}]}>
       {card(620, ca, <g><path d={circ(0, -20, 70)} fill="#e86a5a" /><path d={circ(-24, -34, 14) + circ(24, -34, 14)} fill="#2a2020" /><path d={ribbon(bez([-36, 10], [-10, 40], [10, 40], [36, 10], 10), 10, 10)} fill="#2a2020" /></g>, 0)}
       {card(1300, fo, <g><path d={ell(0, 10, 90, 60)} fill="#c8902e" /><path d={poly([[-20, -50], [0, -110], [20, -50]])} fill="#e9873a" /><path d={circ(-30, 0, 10) + circ(30, 0, 10)} fill="#3a2020" /></g>, 1)}
-      <g transform={`translate(0 ${300 * (1 - out(f, bh - 12, bh + 12))})`} opacity={out(f, bh - 12, bh + 6)}>
+      <g opacity={0.3 + 0.7 * out(f, bh - 12, bh + 6)}>
         <Manuscript x={960} y={640} s={1.5} glow={0.6 + 0.4 * ramp(f, te - 4, te + 8)} label="Bhagavata Purana, Book 10" />
       </g>
       <Ring x={960} y={640} r={600} k={lin(f, te, te + 26)} col="#fff0c0" w={12} />
       <Particles f={f} col="#fff0c0" n={20} o={0.5} speed={16} size={3} seed={62} />
-    </Stage>
+    </MStage>
   );
 }};
 
@@ -80,7 +81,7 @@ const A3: SceneDef = {a: 8, render: (f, s0, s1) => {
   const gx = mix(sp[0] + 40, 1220, out(f, sh + 6, we + 4)), gy = sp[1] - 40 * Math.sin(Math.PI * lin(f, sh + 6, we + 4));
   const cam = addShake(ck(f, [[s0, {z: 1.0, x: 900, y: 520}], [ki, {z: 1.1, x: 1080, y: 520}], [s1 + 10, {z: 1.25, x: 1200, y: 480}]]), shake(f, we, 8, 12));
   return (
-    <Stage f={f} mood="blood" cam={cam} rings={{x: 960, y: 420}} lights={[{x: 700, y: 380, r: 360, c: '#ffd77a', k: 0.4}, {x: 1300, y: 600, r: 520, c: '#ff3a1a', k: 0.3 + 0.6 * ramp(f, ki - 6, ki + 6)}]}>
+    <MStage f={f} mood="blood" cam={cam} rings={{x: 960, y: 420}} lights={[{x: 700, y: 380, r: 360, c: '#ffd77a', k: 0.4}, {x: 1300, y: 600, r: 520, c: '#ff3a1a', k: 0.3 + 0.6 * ramp(f, ki - 6, ki + 6)}]}>
       <Ridge y={820} amp={90} col="#541d1b" off={200} seed={3} />
       {GROUND(980, '#2a0f10')}
       <Shiva x={700} y={980} f={f} aR={aS} />
@@ -91,7 +92,7 @@ const A3: SceneDef = {a: 8, render: (f, s0, s1) => {
       <Glow x={gx} y={gy} r={70} k={ramp(f, sh, sh + 8)} col="#ffb060" />
       <Ring x={1260} y={560} r={420} k={lin(f, we, we + 24)} col="#ff8a5a" />
       <Particles f={f} col="#ff6a3a" n={22} o={0.5} speed={26} size={3} seed={63} />
-    </Stage>
+    </MStage>
   );
 }};
 
@@ -106,7 +107,7 @@ const A4: SceneDef = {a: 9, render: (f, s0, s1) => {
   const lean = ramp(f, go - 6, bl + 6);
   const cam = addShake(ck(f, [[s0, {z: 1.0, x: 1060, y: 520}], [re, {z: 1.15, x: 1000, y: 470}], [s1 + 10, {z: 1.35, x: 900, y: 430}]]), shake(f, go, 7, 12));
   return (
-    <Stage f={f} mood="blood" cam={cam} rings={{x: 900, y: 420}} lights={[{x: shy[0], y: shy[1], r: 300, c: '#ffd77a', k: 0.5}, {x: hp[0], y: hp[1], r: 260, c: '#ff3a1a', k: 0.4 + 0.6 * reach}]}>
+    <MStage f={f} mood="blood" cam={cam} rings={{x: 900, y: 420}} lights={[{x: shy[0], y: shy[1], r: 300, c: '#ffd77a', k: 0.5}, {x: hp[0], y: hp[1], r: 260, c: '#ff3a1a', k: 0.4 + 0.6 * reach}]}>
       <Ridge y={830} amp={90} col="#541d1b" off={600} seed={4} />
       {GROUND(980, '#2a0f10')}
       <Shiva x={760} y={980} f={f} tilt={-10 * lean} bend={-6 * lean} aR={[mix(14, 60, lean), 60]} />
@@ -114,7 +115,7 @@ const A4: SceneDef = {a: 9, render: (f, s0, s1) => {
       <Vrika x={dx} y={980} f={f} flip aR={aD} />
       <Glow x={hp[0]} y={hp[1]} r={70} k={0.6 + 0.4 * reach} col="#ff6a2a" />
       <Particles f={f} col="#ff6a3a" n={20} o={0.5} speed={26} size={3} seed={64} />
-    </Stage>
+    </MStage>
   );
 }};
 
@@ -125,7 +126,7 @@ const A5: SceneDef = {a: 10, render: (f, s0, s1) => {
   const off = (f - s0) * 22;
   const cam = ck(f, [[s0, {z: 1.0, x: 960, y: 520}], [ev, {z: 0.92, x: 960, y: 480}], [s1 + 10, {z: 0.98, x: 960, y: 500}]]);
   return (
-    <Stage f={f} mood="void" cam={cam} rings={{x: 960, y: 360}} lights={[{x: 960, y: 260, r: 700, c: '#c9b8ff', k: 0.5 * (1 - dim) + 0.1}]}>
+    <MStage f={f} mood="void" cam={cam} rings={{x: 960, y: 360}} lights={[{x: 960, y: 260, r: 700, c: '#c9b8ff', k: 0.5 * (1 - dim) + 0.1}]}>
       <Clouds f={f} y={430} col="#302852" n={9} r={150} seed={2} />
       {Array.from({length: 7}, (_, i) => {
         const x = 260 + i * 233, k = out(f, ev - 20 + i * 3, ev + i * 3);
@@ -142,7 +143,7 @@ const A5: SceneDef = {a: 10, render: (f, s0, s1) => {
       <Ring x={1000} y={720} r={260} k={lin(f, de, de + 24)} col="#e8dcff" />
       <Snags y={1040} off={off * 1.5} col="#110d22" per={1000} s={0.9} />
       <Particles f={f} col="#b8a8e8" n={20} o={0.4} speed={18} size={3} seed={65} />
-    </Stage>
+    </MStage>
   );
 }};
 
@@ -156,7 +157,7 @@ const A6: SceneDef = {a: 11, render: (f, s0, s1) => {
   const cam = addShake(ck(f, [[s0, {z: 1.1, x: 960, y: 480}], [fa, {z: 1.0, x: 960, y: 520}], [s1 + 10, {z: 0.95, x: 960, y: 540}]]), shake(f, fa + 10, 9, 14));
   const weap = [<Sword s={1.3} />, <Mace s={1.2} />, <Sword s={1.1} />, <Mace s={1.0} />];
   return (
-    <Stage f={f} mood="gore" cam={cam} rings={{x: 960, y: 460}} lights={[{x: 960, y: tipY - 200, r: 420, c: '#ff4a1e', k: 0.7 * (1 - 0.6 * drop)}]}>
+    <MStage f={f} mood="gore" cam={cam} rings={{x: 960, y: 460}} lights={[{x: 960, y: tipY - 200, r: 420, c: '#ff4a1e', k: 0.7 * (1 - 0.6 * drop)}, {x: 960, y: 540, r: 900, c: '#ff6a3a', k: 0.45}]}>
       {GROUND(1000, '#200a0b')}
       {[360, 660, 1260, 1560].map((x, i) => (
         <g key={i} opacity={wk * (1 - away)} transform={`translate(${x + (x < 960 ? -1 : 1) * 200 * away} ${900 - 160 * wk + 300 * away}) rotate(${(x < 960 ? 1 : -1) * (30 - 20 * wk) + 90 * away * (x < 960 ? -1 : 1)})`}>
@@ -167,7 +168,7 @@ const A6: SceneDef = {a: 11, render: (f, s0, s1) => {
       <Ring x={960} y={tipY} r={500} k={lin(f, fa + 8, fa + 34)} col="#ff9a6a" w={14} />
       <Particles f={f} col="#ff6a3a" n={22} o={0.5} speed={26} size={3} seed={66} />
       <Particles f={f} col="#6a5a58" n={16} o={0.4} up={false} speed={18} size={4} seed={67} kind="leaf" />
-    </Stage>
+    </MStage>
   );
 }};
 
@@ -177,7 +178,7 @@ const B1: SceneDef = {a: 12, render: (f, s0, s1) => {
   const form = out(f, bh - 10, as + 10);
   const cam = ck(f, [[s0, {z: 0.9, x: 960, y: 520}], [as, {z: 1.0, x: 960, y: 500}], [s1 + 10, {z: 1.12, x: 960, y: 470}]]);
   return (
-    <Stage f={f} mood="dark" cam={cam} rings={{x: 960, y: 440}} lights={[{x: 960, y: 520, r: 560, c: '#c8b8a8', k: 0.35 + 0.4 * form}]}>
+    <MStage f={f} mood="void" cam={cam} rings={{x: 960, y: 440}} lights={[{x: 960, y: 520, r: 560, c: '#c8b8a8', k: 0.5 + 0.4 * form}, {x: 960, y: 540, r: 900, c: '#c9b8ff', k: 0.35}]}>
       {GROUND(990, '#1c1818')}
       <AshFlow p={[200, 1000]} q={[960, 560]} f={f} k={1} o={0.9 * (1 - form * 0.6)} n={60} />
       <AshFlow p={[1720, 1000]} q={[960, 560]} f={f + 20} k={1} o={0.9 * (1 - form * 0.6)} n={60} />
@@ -186,7 +187,7 @@ const B1: SceneDef = {a: 12, render: (f, s0, s1) => {
       </g>
       <Puff x={960} y={700} t={as - 4} f={f} s={1.4} />
       <Particles f={f} col="#a89a90" n={40} o={0.6} up={false} speed={14} size={5} seed={68} />
-    </Stage>
+    </MStage>
   );
 }};
 
@@ -197,7 +198,7 @@ const B2: SceneDef = {a: 13, render: (f, s0, s1) => {
   const rise = out(f, bd - 4, bd + 30);
   const cam = ck(f, [[s0, {z: 1.2, x: 760, y: 560}], [bo, {z: 1.0, x: 900, y: 540}], [s1 + 10, {z: 0.95, x: 1000, y: 520}]]);
   return (
-    <Stage f={f} mood="storm" cam={cam} rings={{x: 700, y: 420}} lights={[{x: 700, y: 500, r: 420, c: '#d8ecff', k: 0.5}]}>
+    <MStage f={f} mood="storm" cam={cam} rings={{x: 700, y: 420}} lights={[{x: 700, y: 500, r: 420, c: '#d8ecff', k: 0.5}]}>
       <Hills y={820} amp={140} col="#2a4658" f={f} seed={5} />
       {GROUND(990, '#1b2f3e')}
       <Shiva x={700} y={990} f={f} pose="sit" aL={[40, 100]} aR={[40, 100]} halo={0.9} />
@@ -209,7 +210,7 @@ const B2: SceneDef = {a: 13, render: (f, s0, s1) => {
       </g>
       <Ring x={1340} y={760} r={300} k={lin(f, bd + 10, bd + 36)} col="#e8e4e0" />
       {void gr}
-    </Stage>
+    </MStage>
   );
 }};
 
@@ -221,7 +222,7 @@ const B3: SceneDef = {a: 14, render: (f, s0, s1) => {
   const off = Math.max(0, f - ch) * 26;
   const cam = ck(f, [[s0, {z: 1.15, x: 1000, y: 520}], [to, {z: 1.15, x: 1000, y: 520}], [ch, {z: 0.95, x: 1000, y: 540}], [s1 + 10, {z: 0.9, x: 1100, y: 540}]]);
   return (
-    <Stage f={f} mood="dark" cam={cam} rings={{x: 1000, y: 420}} lights={[{x: 1080, y: 600, r: 360, c: '#ff8a4a', k: 0.4 + 0.5 * flashOf(f, to + 4)}]}>
+    <MStage f={f} mood="void" cam={cam} rings={{x: 1000, y: 420}} lights={[{x: 1080, y: 600, r: 360, c: '#ff8a4a', k: 0.4 + 0.5 * flashOf(f, to + 4)}, {x: 960, y: 500, r: 900, c: '#c9b8ff', k: 0.35}]}>
       <Ridge y={830} amp={110} col="#211c2d" off={off * 0.4} seed={7} />
       {GROUND(990, '#17141f')}
       {/* the tree that turns to ash at the touch */}
@@ -233,7 +234,7 @@ const B3: SceneDef = {a: 14, render: (f, s0, s1) => {
       <g style={{mixBlendMode: 'screen'}}><path d={circ(hp[0] - chase * 300, hp[1], 30)} fill="#ffc070" opacity={0.6} filter="url(#glow)" /></g>
       <g opacity={chase}><Runner x={1500 + 60 * lin(f, ch, s1)} y={990} s={0.7} f={f} ph={(f * 26) / 60} halo={0.4 + 0.5 * ramp(f, sh - 4, sh + 6)} /></g>
       <Particles f={f} col="#a89a90" n={30} o={0.5} up={false} speed={14} size={4} seed={70} />
-    </Stage>
+    </MStage>
   );
 }};
 
@@ -244,7 +245,7 @@ const B4: SceneDef = {a: 15, render: (f, s0, s1) => {
   const spin = Math.cos(Math.PI * turn);
   const cam = ck(f, [[s0, {z: 1.1, x: 960, y: 480}], [mo, {z: 1.15, x: 960, y: 470}], [th, {z: 0.95, x: 960, y: 500}], [s1 + 10, {z: 0.9, x: 960, y: 500}]]);
   return (
-    <Stage f={f} mood="heaven" cam={cam} rings={{x: 960, y: 440}} lights={[{x: 960, y: 460, r: 520, c: turn > 0.5 ? '#ffb0c0' : '#9ab8ff', k: 0.5 + 0.8 * flashOf(f, mo - 2)}]}>
+    <MStage f={f} mood="heaven" cam={cam} rings={{x: 960, y: 440}} lights={[{x: 960, y: 460, r: 520, c: turn > 0.5 ? '#ffb0c0' : '#9ab8ff', k: 0.5 + 0.8 * flashOf(f, mo - 2)}]}>
       {[0, 1, 2].map((i) => (
         <g key={i} opacity={out(f, th - 6 + i * 5, wo + i * 5)}>
           <path d={ell(960, 560, 520 + i * 160, 90 + i * 30)} fill="none" stroke={['#ffd36b', '#ffb0c0', '#9ab8ff'][i]} strokeWidth={8} opacity={0.6} transform={`rotate(${(i - 1) * 8} 960 560)`} />
@@ -255,7 +256,7 @@ const B4: SceneDef = {a: 15, render: (f, s0, s1) => {
       </g>
       <Ring x={960} y={560} r={560} k={lin(f, mo - 2, mo + 26)} col="#ffe0e8" w={14} />
       <Particles f={f} col="#ffc0d0" n={30} o={0.6} up={false} speed={14} size={5} seed={71} kind="leaf" />
-    </Stage>
+    </MStage>
   );
 }};
 
@@ -268,14 +269,14 @@ const B5: SceneDef = {a: 16, render: (f, s0, s1) => {
   const aD: [number, number] = [mix(90 + 40 * Math.sin((f - s0 - 8) / 6), 165, hD), mix(-30, -150, hD)];
   const cam = ck(f, [[s0, {z: 1.0, x: 960, y: 520}], [co, {z: 0.95, x: 960, y: 520}], [pl, {z: 1.1, x: 900, y: 480}], [so, {z: 1.15, x: 1060, y: 460}], [s1 + 10, {z: 1.2, x: 1100, y: 440}]]);
   return (
-    <Stage f={f} mood="heaven" cam={cam} rings={{x: 960, y: 440}} lights={[{x: 700, y: 520, r: 420, c: '#ffb0c0', k: 0.5}, {x: 1260, y: 520, r: 380, c: '#ff8a4a', k: 0.3 + 0.5 * hD}]}>
+    <MStage f={f} mood="heaven" cam={cam} rings={{x: 960, y: 440}} lights={[{x: 700, y: 520, r: 420, c: '#ffb0c0', k: 0.5}, {x: 1260, y: 520, r: 380, c: '#ff8a4a', k: 0.3 + 0.5 * hD}]}>
       {GROUND(990, '#3e2a14')}
       <Mohini x={700} y={990} f={f} tilt={8 * step} bend={6 * step} aL={[60 - 30 * step, 50]} aR={aM} />
       <Figure x={1260} y={990 - 6 * Math.abs(step)} s={1.05} d={2} f={f} skin="#8a7e78" cloth="#5a5250" cloth2="#3a3230" head="horns" collar flip
         tilt={8 * Math.sin((f - s0 - 8) / 6)} bend={6 * Math.sin((f - s0 - 8) / 6)} aL={[60 - 30 * Math.sin((f - s0 - 8) / 6), 50]} aR={aD} />
       {[0, 1, 2, 3].map((i) => <Ring key={i} x={i % 2 ? 1260 : 700} y={990} r={200} k={lin(f, da + i * 22, da + i * 22 + 20)} col="#ffe0c0" w={6} />)}
       <Particles f={f} col="#ffc0d0" n={24} o={0.5} up={false} speed={12} size={5} seed={72} kind="leaf" />
-    </Stage>
+    </MStage>
   );
 }};
 
@@ -285,14 +286,14 @@ const B6: SceneDef = {a: 17, render: (f, s0, s1) => {
   const gone = ramp(f, pu - 2, pu + 6);
   const cam = addShake(ck(f, [[s0, {z: 1.2, x: 1260, y: 480}], [s1 + 10, {z: 0.95, x: 1100, y: 520}]]), shake(f, pu, 10, 14));
   return (
-    <Stage f={f} mood="heaven" cam={cam} rings={{x: 1260, y: 460}} lights={[{x: 1260, y: 560, r: 420, c: '#fff0c0', k: 0.3 + flashOf(f, pu)}]}>
+    <MStage f={f} mood="heaven" cam={cam} rings={{x: 1260, y: 460}} lights={[{x: 1260, y: 560, r: 420, c: '#fff0c0', k: 0.3 + flashOf(f, pu)}]}>
       {GROUND(990, '#3e2a14')}
       <g opacity={1 - gone}><Figure x={1260} y={990} s={1.05} d={2} f={f} skin="#8a7e78" cloth="#5a5250" cloth2="#3a3230" head="horns" collar flip aR={[165, -150]} /></g>
       <Puff x={1260} y={640} t={pu - 2} f={f} s={1.8} />
       <g opacity={out(f, ov - 10, ov + 10)}><path d={ell(1260, 990, 160, 30)} fill="#9a8c84" filter="url(#p1)" /></g>
       <g opacity={0.8}><Mohini x={600} y={990} f={f} aR={[30, 20]} aL={[30, 20]} o={0.4 + 0.6 * ramp(f, pu, ov)} /></g>
       <Particles f={f} col="#a89a90" n={40} o={0.6 * gone} up={false} speed={10} size={5} seed={73} />
-    </Stage>
+    </MStage>
   );
 }};
 
@@ -302,7 +303,7 @@ const B7: SceneDef = {a: 18, render: (f, s0, s1) => {
   const cam = ck(f, [[s0, {z: 1.0, x: 960, y: 540}], [fi, {z: 1.05, x: 960, y: 540}], [s1 + 10, {z: 1.12, x: 960, y: 520}]]);
   const flick = 0.85 + 0.15 * hash(1, Math.floor(f / 2), 1);
   return (
-    <Stage f={f} mood="dawn" cam={cam} rings={{x: 960, y: 480}} lights={[{x: 960, y: 520, r: 700, c: '#fff0c0', k: 0.4 * flick}]}>
+    <MStage f={f} mood="dawn" cam={cam} rings={{x: 960, y: 480}} lights={[{x: 960, y: 520, r: 700, c: '#fff0c0', k: 0.4 * flick}]}>
       <g opacity={out(f, s0, lo)}>
         <FilmStrip y={540} f={f}>{(i) => (i % 2 ? <Mohini x={0} y={0} f={f + i * 20} s={0.26} d={0} aR={[150, -60]} /> : <Figure x={0} y={0} s={0.28} d={0} f={f} skin="#6a5a50" cloth="#3a3230" cloth2="#2a2220" head="horns" aR={[150, -60]} />)}</FilmStrip>
       </g>
@@ -311,7 +312,7 @@ const B7: SceneDef = {a: 18, render: (f, s0, s1) => {
         <text x={0} y={30} textAnchor="middle" fontFamily="'Palatino Linotype', Palatino, Georgia, serif" fontWeight={700} fontSize={92} fill="#5c1e1c">1913</text>
       </g>
       <Particles f={f} col="#fff4d8" n={30} o={0.4} speed={10} size={2.5} seed={74} />
-    </Stage>
+    </MStage>
   );
 }};
 
@@ -321,7 +322,7 @@ const C1: SceneDef = {a: 19, render: (f, s0, s1) => {
   const tornD = out(f, da, da + 20), tornM = out(f, mo, mo + 20);
   const cam = ck(f, [[s0, {z: 1.0, x: 960, y: 540}], [as, {z: 1.05, x: 960, y: 540}], [s1 + 10, {z: 1.15, x: 960, y: 560}]]);
   return (
-    <Stage f={f} mood="dawn" cam={cam} rings={{x: 960, y: 480}} lights={[{x: 960, y: 760, r: 520, c: '#fff0c0', k: 0.4 + 0.4 * ramp(f, ol - 6, ol + 8)}]}>
+    <MStage f={f} mood="dawn" cam={cam} rings={{x: 960, y: 480}} lights={[{x: 960, y: 760, r: 520, c: '#fff0c0', k: 0.4 + 0.4 * ramp(f, ol - 6, ol + 8)}]}>
       <Manuscript x={960} y={820} s={1.4} glow={0.5 + 0.3 * ramp(f, ol, ol + 10)} />
       <g opacity={1 - tornD} transform={`translate(${-400 * tornD} ${-200 * tornD}) rotate(${-30 * tornD} 620 520)`}>
         <Mohini x={620} y={700} s={0.5} f={f} aR={[140, -60]} aL={[60, 40]} tilt={10 * Math.sin(f / 6)} />
@@ -334,7 +335,7 @@ const C1: SceneDef = {a: 19, render: (f, s0, s1) => {
         <path d={Array.from({length: 30}, (_, i) => circ(860 + 200 * hash(9, i, 1), 300 + 120 * hash(9, i, 2), 6 + 10 * hash(9, i, 3))).join('')} fill="#9a8c84" />
       </g>
       <Particles f={f} col="#fff4d8" n={20} o={0.4} speed={12} size={3} seed={75} />
-    </Stage>
+    </MStage>
   );
 }};
 
@@ -344,7 +345,7 @@ const C2: SceneDef = {a: 22, render: (f, s0, s1) => {
   const cold = ramp(f, co - 10, co + 20);
   const cam = ck(f, [[s0, {z: 1.0, x: 960, y: 520}], [tr, {z: 1.1, x: 960, y: 480}], [s1 + 10, {z: 1.25, x: 960, y: 450}]]);
   return (
-    <Stage f={f} mood={cold > 0.5 ? 'storm' : 'void'} cam={cam} rings={{x: 960, y: 420}} lights={[{x: 960, y: 420, r: 520, c: '#bfe0ff', k: 0.3 + 0.5 * cold}]}>
+    <MStage f={f} mood={undefined} a="void" b="storm" k={cold} cam={cam} rings={{x: 960, y: 420}} lights={[{x: 960, y: 420, r: 520, c: '#bfe0ff', k: 0.3 + 0.5 * cold}]}>
       {GROUND(990, '#142430')}
       <Vrika x={960} y={990} f={f} s={1.15} o={out(f, s0, na)} />
       <Ring x={960} y={400} r={360} k={lin(f, na, na + 24)} col="#d8ecff" />
@@ -353,7 +354,7 @@ const C2: SceneDef = {a: 22, render: (f, s0, s1) => {
         <path key={i} d={Array.from({length: 7}, (_, j) => ribbon([[x, y], [x + (x ? -1 : 1) * (200 + 300 * hash(i, j, 1)) * cold, y + (y ? -1 : 1) * (100 + 300 * hash(i, j, 2)) * cold]], 10, 1)).join('')} fill="#e8f4ff" opacity={0.5} />
       ))}
       <Particles f={f} col="#e8f4ff" n={40} o={0.3 + 0.5 * cold} up={false} speed={10} size={3} seed={76} />
-    </Stage>
+    </MStage>
   );
 }};
 
@@ -363,7 +364,7 @@ const C3: SceneDef = {a: 23, render: (f, s0, s1) => {
   const wk = out(f, wo - 8, wo + 14);
   const cam = ck(f, [[s0, {z: 1.15, x: 960, y: 480}], [wo, {z: 0.98, x: 960, y: 500}], [s1 + 10, {z: 0.92, x: 960, y: 520}]]);
   return (
-    <Stage f={f} mood="storm" cam={cam} rings={{x: 960, y: 420}} lights={[{x: 960, y: 300, r: 640, c: '#d8ecff', k: 0.4}]}>
+    <MStage f={f} mood="storm" cam={cam} rings={{x: 960, y: 420}} lights={[{x: 960, y: 300, r: 640, c: '#d8ecff', k: 0.4}]}>
       {/* moon and the wolf's shadow on it */}
       <path d={circ(960, 300, 220)} fill="#d8e4ea" filter="url(#p1)" />
       <g opacity={wk}><Jackal x={940} y={460} s={2.3} f={f} howl={ramp(f, wo + 4, wo + 20)} /></g>
@@ -371,7 +372,7 @@ const C3: SceneDef = {a: 23, render: (f, s0, s1) => {
       <Vrika x={960} y={990} f={f} s={1.1} halo={0} />
       <Ring x={960} y={560} r={420} k={lin(f, vr, vr + 24)} col="#d8ecff" />
       <Particles f={f} col="#e8f4ff" n={26} o={0.4} up={false} speed={10} size={3} seed={77} />
-    </Stage>
+    </MStage>
   );
 }};
 
@@ -382,7 +383,7 @@ const C4: SceneDef = {a: 25, render: (f, s0, s1) => {
   const gap = 5;
   const cam = ck(f, [[s0, {z: 1.0, x: 900, y: 560}], [we, {z: 1.05, x: 1100, y: 580}], [s1 + 10, {z: 1.2, x: 1200, y: 620}]]);
   return (
-    <Stage f={f} mood="storm" cam={cam} rings={{x: 1100, y: 440}} lights={[{x: 1240, y: 760, r: 260, c: '#d8ecff', k: 0.2 + 0.8 * ramp(f, we - 4, we + 8)}]}>
+    <MStage f={f} mood="storm" cam={cam} rings={{x: 1100, y: 440}} lights={[{x: 1240, y: 760, r: 260, c: '#d8ecff', k: 0.2 + 0.8 * ramp(f, we - 4, we + 8)}]}>
       <Hills y={760} amp={90} col="#2a4658" f={f} seed={8} />
       {GROUND(900, '#1b2f3e')}
       {/* the fence: one stake leaning and cracked */}
@@ -396,7 +397,7 @@ const C4: SceneDef = {a: 25, render: (f, s0, s1) => {
       <Ring x={1200} y={800} r={220} k={lin(f, we, we + 24)} col="#d8ecff" />
       {void lo}
       <Particles f={f} col="#e8f4ff" n={20} o={0.4} up={false} speed={10} size={3} seed={78} />
-    </Stage>
+    </MStage>
   );
 }};
 
@@ -407,7 +408,7 @@ const C5: SceneDef = {a: 26, render: (f, s0, s1) => {
   const nx = mix(1500, 1180, out(f, s0, me + 20)), vx = mix(420, 760, out(f, s0, me + 20));
   const cam = ck(f, [[s0, {z: 0.95, x: 960, y: 540}], [na, {z: 1.0, x: 1100, y: 520}], [qu, {z: 1.12, x: 960, y: 480}], [s1 + 10, {z: 1.18, x: 960, y: 470}]]);
   return (
-    <Stage f={f} mood="dawn" cam={cam} rings={{x: 960, y: 420}} lights={[{x: nx, y: 500, r: 300, c: '#fff0c0', k: 0.4 + 0.4 * ramp(f, na - 4, na + 8)}]}>
+    <MStage f={f} mood="dawn" cam={cam} rings={{x: 960, y: 420}} lights={[{x: nx, y: 500, r: 300, c: '#fff0c0', k: 0.4 + 0.4 * ramp(f, na - 4, na + 8)}]}>
       <Hills y={720} amp={120} col="#e8a070" f={f} seed={9} />
       <Hills y={800} amp={80} col="#c8784a" f={f} seed={10} />
       {GROUND(900, '#a8603a')}
@@ -417,7 +418,7 @@ const C5: SceneDef = {a: 26, render: (f, s0, s1) => {
       <Ring x={(vx + nx) / 2} y={560} r={240} k={lin(f, qu, qu + 24)} col="#fff0c0" />
       {void ro}
       <Particles f={f} col="#fff4d8" n={20} o={0.4} speed={10} size={3} seed={79} />
-    </Stage>
+    </MStage>
   );
 }};
 
@@ -428,7 +429,7 @@ const C6: SceneDef = {a: 27, render: (f, s0, s1) => {
   const cam = ck(f, [[s0, {z: 1.0, x: 960, y: 500}], [go, {z: 0.92, x: 960, y: 480}], [s1 + 10, {z: 0.95, x: 960, y: 480}]]);
   const ped = (x: number) => <path d={poly([[x - 150, 960], [x + 150, 960], [x + 120, 900], [x - 120, 900]])} fill="#c89a5a" filter="url(#p2)" />;
   return (
-    <Stage f={f} mood="heaven" cam={cam} rings={{x: 960, y: 400}} lights={[{x: sweep, y: 520, r: 300, c: '#ffe8a0', k: 0.8}]}>
+    <MStage f={f} mood="heaven" cam={cam} rings={{x: 960, y: 400}} lights={[{x: sweep, y: 520, r: 300, c: '#ffe8a0', k: 0.8}]}>
       {GROUND(960, '#3e2a14')}
       {[480, 960, 1440].map((x) => <g key={x}>{ped(x)}</g>)}
       <g opacity={out(f, th - 10, th + 4)}><Brahma x={480} y={900} f={f} s={0.82} /></g>
@@ -436,7 +437,7 @@ const C6: SceneDef = {a: 27, render: (f, s0, s1) => {
       <g opacity={out(f, th + 2, th + 16)}><Shiva x={1440} y={900} f={f} s={0.82} /></g>
       <Ring x={sweep} y={520} r={220} k={lin(f, qu, qu + 24)} col="#fff0c0" />
       <Particles f={f} col="#ffd36b" n={24} o={0.5} speed={14} size={3} seed={80} />
-    </Stage>
+    </MStage>
   );
 }};
 
@@ -448,7 +449,7 @@ const C7: SceneDef = {a: 28, render: (f, s0, s1) => {
   const red = ramp(f, fa - 4, fa + 4);
   const cam = addShake(ck(f, [[s0, {z: 1.0, x: 860, y: 520}], [sh, {z: 1.05, x: 1100, y: 500}], [pl, {z: 1.2, x: 1260, y: 470}], [s1 + 10, {z: 1.25, x: 1260, y: 460}]]), shake(f, fa, 9, 12));
   return (
-    <Stage f={f} mood={red > 0.5 ? 'blood' : 'heaven'} cam={cam} rings={{x: 1260, y: 420}} lights={[{x: 1300, y: 500, r: 460, c: red > 0.3 ? '#ff4a1e' : '#ffd77a', k: 0.4 + 0.6 * Math.max(gold, red)}]}>
+    <MStage f={f} mood={undefined} a="heaven" b="blood" k={red} cam={cam} rings={{x: 1260, y: 420}} lights={[{x: 1300, y: 500, r: 460, c: red > 0.3 ? '#ff4a1e' : '#ffd77a', k: 0.4 + 0.6 * Math.max(gold, red)}]}>
       {GROUND(980, '#3e2a14')}
       <Narada x={720} y={980} f={f} aR={[mix(14, 95, point), 0]} />
       <Shiva x={1300} y={980} f={f} halo={0.6 + 0.4 * gold + 0.4 * red} haloCol={red > 0.3 ? '#ff6a3a' : undefined} aR={[mix(20, 60, gold), 40]} />
@@ -464,7 +465,7 @@ const C7: SceneDef = {a: 28, render: (f, s0, s1) => {
       <g style={{mixBlendMode: 'screen'}} opacity={red} filter="url(#glow)"><path d={ell(1300, 980 - 535 - 16, 8, 14)} fill="#ff5a2a" /></g>
       <Ring x={1300} y={560} r={320} k={lin(f, sh, sh + 24)} col="#fff0c0" />
       <Particles f={f} col={red > 0.5 ? '#ff6a3a' : '#ffd36b'} n={24} o={0.5} speed={14} size={3} seed={81} />
-    </Stage>
+    </MStage>
   );
 }};
 
@@ -476,7 +477,7 @@ const C8: SceneDef = {a: 31, render: (f, s0, s1) => {
   const k = out(f, pw - 4, pr + 10) * (1 - turn);
   const cam = addShake(ck(f, [[s0, {z: 1.0, x: 960, y: 520}], [ra, {z: 0.95, x: 960, y: 520}], [tu, {z: 0.95, x: 960, y: 520}], [s1 + 10, {z: 1.1, x: 960, y: 480}]]), shake(f, ba2, 10, 14));
   return (
-    <Stage f={f} mood={turn > 0.5 ? 'blood' : 'heaven'} cam={cam} rings={{x: 960, y: 420}} lights={[{x: 960, y: 460, r: 400, c: '#ffd77a', k: 0.5 * (1 - turn)}, {x: 960, y: 600, r: 700, c: '#ff3a1a', k: 0.7 * turn}]}>
+    <MStage f={f} mood={undefined} a="heaven" b="blood" k={turn} cam={cam} rings={{x: 960, y: 420}} lights={[{x: 960, y: 460, r: 400, c: '#ffd77a', k: 0.5 * (1 - turn)}, {x: 960, y: 600, r: 700, c: '#ff3a1a', k: 0.7 * turn}]}>
       {GROUND(990, '#3e2a14')}
       <Shiva x={960} y={990} f={f} s={0.95} aR={[mix(20, 90, k), 0]} aL={[mix(20, 90, k), 0]} tilt={-6 * turn} />
       <g opacity={out(f, ra - 10, ra + 6)}><Ravana x={460} y={990} f={f} pose={kneel as any} aR={turn > 0.5 ? [100, 0] : [140, -120]} aL={turn > 0.5 ? [40, 20] : [140, -120]} holdR={turn > 0.5 ? <Sword s={1.2} /> : undefined} /></g>
@@ -486,7 +487,7 @@ const C8: SceneDef = {a: 31, render: (f, s0, s1) => {
       <Ring x={960} y={560} r={600} k={lin(f, ba2, ba2 + 28)} col="#ff8a5a" w={14} />
       {void wa}
       <Particles f={f} col={turn > 0.5 ? '#ff6a3a' : '#ffd36b'} n={26} o={0.5} speed={16} size={3} seed={82} />
-    </Stage>
+    </MStage>
   );
 }};
 
@@ -496,7 +497,7 @@ const C9: SceneDef = {a: 34, render: (f, s0, s1) => {
   const away = ramp(f, vr - 4, s1 + 10);
   const cam = ck(f, [[s0, {z: 1.1, x: 960, y: 500}], [vr, {z: 1.0, x: 960, y: 520}], [s1 + 10, {z: 0.95, x: 860, y: 520}]]);
   return (
-    <Stage f={f} mood="dark" cam={cam} rings={{x: 960, y: 420}} lights={[{x: 960, y: 420, r: 400, c: '#ffcf80', k: 0.4 + 0.4 * flashOf(f, re)}]}>
+    <MStage f={f} mood="void" cam={cam} rings={{x: 960, y: 420}} lights={[{x: 960, y: 420, r: 400, c: '#ffcf80', k: 0.5 + 0.4 * flashOf(f, re)}, {x: 960, y: 540, r: 900, c: '#c9b8ff', k: 0.3}]}>
       {GROUND(990, '#17141f')}
       {/* the warning as a fading paper memory */}
       <g opacity={0.6 * (1 - away)}>
@@ -506,9 +507,11 @@ const C9: SceneDef = {a: 34, render: (f, s0, s1) => {
       <Vrika x={960 - 500 * away} y={990 - 8 * Math.abs(Math.sin(f / 6)) * away} f={f} flip={away > 0.02} />
       <Ring x={960} y={560} r={360} k={lin(f, no, no + 24)} col="#c8b8a8" />
       <Particles f={f} col="#a89a90" n={20} o={0.4} up={false} speed={10} size={4} seed={83} />
-    </Stage>
+    </MStage>
   );
 }};
 
 export const BH2: SceneDef[] = [A1, A2, A3, A4, A5, A6, B1, B2, B3, B4, B5, B6, B7, C1, C2, C3, C4, C5, C6, C7, C8, C9];
 void Halo; void C; void Ground; void bez; void Road;
+
+void Stage; void lerpColor;

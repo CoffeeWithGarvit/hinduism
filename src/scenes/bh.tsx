@@ -347,7 +347,7 @@ const S4: SceneDef = {a: 3, render: (f, s0, s1) => {
   const flare = ramp(f, ha - 2, ha + 3) * (1 - ramp(f, ha + 6, ha + 30));
   const cam = addShake(ck(f, [[s0, {z: 1.0, x: 1250, y: 560}], [be + 8, {z: 0.95, x: 1080, y: 540}], [dm + 6, {z: 0.86, x: 900, y: 520}], [ha, {z: 0.92, x: 860, y: 460}], [s1 + 10, {z: 1.08, x: hx, y: hy + 120}]]), shake(f, dm, 10, 16), shake(f, ha, 7, 12));
   return (
-    <Stage f={f} mood="blood" cam={cam} rings={{x: 620, y: 420}} lights={[{x: dx, y: 520, r: 700, c: '#ff3a1a', k: 0.25 + 0.6 * rise}, {x: hx, y: hy, r: 360, c: '#ff5a1e', k: 0.1 + 0.9 * glow + 0.6 * flare}]}>
+    <Stage f={f} mood="blood" cam={cam} rings={{x: 620, y: 420}} lights={[{x: 960, y: 540, r: 900, c: '#ff6a3a', k: 0.25}, {x: dx, y: 520, r: 700, c: '#ff3a1a', k: 0.25 + 0.6 * rise}, {x: hx, y: hy, r: 360, c: '#ff5a1e', k: 0.1 + 0.9 * glow + 0.6 * flare}]}>
       <Ridge y={720} amp={160} col="#3d1616" off={off * 0.2} seed={5} />
       {/* the demon rising behind the ridge, one hand going up */}
       <g>
@@ -428,3 +428,18 @@ const S5: SceneDef = {a: 4, render: (f, s0, s1) => {
 
 export const BH: SceneDef[] = [S1, S2, S3, S4, S5];
 void sS;
+
+import {MoodBg} from './common';
+import type {Mood} from '../kit/Stage';
+type StageP = React.ComponentProps<typeof Stage>;
+/** Stage whose mood crossfades from a to b by k (never a hard cut) */
+export const MStage: React.FC<Omit<StageP, 'mood'> & {mood?: Mood; a?: Mood; b?: Mood; k?: number}> = ({a, b, k = 0, mood, children, ...p}) => {
+  if (!a || !b) return <Stage mood={mood ?? 'dark'} {...p}>{children}</Stage>;
+  const kk = clamp(k);
+  return (
+    <>
+      <MoodBg f={p.f} cam={p.cam} a={a} b={b} k={kk} rings={p.rings || undefined} />
+      <Stage {...p} mood={kk > 0.5 ? b : a} bg={false} rings={false}>{children}</Stage>
+    </>
+  );
+};

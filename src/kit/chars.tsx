@@ -71,7 +71,7 @@ export const Figure: React.FC<FigProps> = (p) => {
   );
   const A2 = arms4 ? armPts([-74, shY + 30], [aL[0] + 40, aL[1] + 20], 1) : null;
   const B2 = arms4 ? armPts([74, shY + 30], [aR[0] + 40, aR[1] + 20], -1) : null;
-  const headG = (
+  const headG = headless ? null : (
     <g transform={`rotate(${tilt} 0 ${hY + 40})`}>
       {head === 'veil' && <path d={poly([[-62, hY - 30], [0, hY - 66], [62, hY - 30], [80, hY + 140], [-80, hY + 140]])} fill={cloth2} />}
       {head === 'horse' ? (
