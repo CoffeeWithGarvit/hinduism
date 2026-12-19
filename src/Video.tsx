@@ -20,7 +20,7 @@ const WINS: Win[] = SCENES.map((sc, i) => {
 });
 
 // ---------- captions
-const KEY = new Set(['raktabija', 'demon', 'goddess', 'blood', 'drop', 'battlefield', 'copies', 'kali', 'chamunda', 'ambika', 'shumbha', 'nishumbha', 'tall', 'strong', 'ground']);
+const KEY = new Set(['shiva', 'demon', 'hand', 'head', 'destruction', 'die', 'universes', 'dance', 'earth', 'sky']);
 const norm = (w: string) => w.toLowerCase().replace(/[^a-z']/g, '').replace(/'s$/, '');
 type Chunk = {ids: number[]; s: number; e: number};
 const CHUNKS: Chunk[] = (() => {
@@ -128,9 +128,7 @@ export const Video: React.FC = () => {
       <Img src={staticFile('vignette.png')} style={{position: 'absolute', inset: 0, width: 1920, height: 1080, mixBlendMode: 'multiply'}} />
       <AbsoluteFill style={{backgroundColor: '#000', opacity: ramp(f, TOTAL_FRAMES - 22, TOTAL_FRAMES - 2)}} />
       <Captions f={f} />
-      <Audio src={staticFile('vo.mp3')} />
-      <Audio src={staticFile('music.flac')} />
-      <Audio src={staticFile('sfx.flac')} />
+      <Audio src={staticFile('mix.wav')} />
     </AbsoluteFill>
   );
 };

@@ -2,3 +2,6 @@ node_modules/
 out/
 public/*.wav
 .bundle-path
+out/
+.bundle-path
+node_modules/
