@@ -286,14 +286,27 @@ const S2: SceneDef = {a: 2, render: (f, s0, s1) => {
           })}
         </g>
       )}
-      {/* Nataraja: four arms, one leg lifted across the body */}
-      <g transform={`rotate(${5 * step * (1 - snap) + 8 * snap} ${cx} 960)`}>
-        <Figure x={cx} y={960} s={0.86} d={2} f={f} skin={SH.skin} cloth={SH.tiger} cloth2={SH.hair} head="jata" collar arms4 halo={0.8 + 0.2 * flare}
+      {/* Nataraja: four arms, standing on one bent leg, the other lifted and swung across */}
+      <g transform={`rotate(${4 * step * (1 - snap) + 5 * snap} ${cx} 960)`}>
+        {(() => {
+          const S = 0.86, X = (u: number) => cx + S * u, Yy = (v: number) => 960 + S * v;
+          const lift = 0.75 + 0.25 * snap;
+          const hipL: P = [X(-34), Yy(-300)], hipR: P = [X(34), Yy(-300)];
+          const kneeR: P = [X(52), Yy(-150)], footR: P = [X(30), Yy(-14)];
+          const kneeL: P = [X(-34 - 170 * lift), Yy(-300 + 20 - 40 * lift)], footL: P = [X(-60 - 70 * lift), Yy(-120 - 40 * lift)];
+          return (
+            <g filter="url(#p2)">
+              <path d={ribbon([hipR, kneeR], 66, 52) + circ(kneeR[0], kneeR[1], 24)} fill={SH.tiger} />
+              <path d={ribbon([kneeR, footR], 44, 34) + ell(footR[0] + 18, footR[1] + 4, 34, 13)} fill={SH.skin} />
+              <path d={ribbon([hipL, kneeL], 66, 52) + circ(kneeL[0], kneeL[1], 24)} fill={SH.tiger} />
+              <path d={ribbon([kneeL, footL], 44, 34) + ell(footL[0] - 10, footL[1] + 6, 32, 13)} fill={SH.skin} />
+              <path d={poly([[X(-70), Yy(-330)], [X(70), Yy(-330)], [X(80), Yy(-250)], [X(-80), Yy(-250)]])} fill={SH.tiger} />
+            </g>
+          );
+        })()}
+        <Figure x={cx} y={960} s={0.86} d={2} f={f} skin={SH.skin} cloth={SH.tiger} cloth2={SH.hair} head="jata" collar arms4 halo={0.8 + 0.2 * flare} noLegs
           bend={6 * step} tilt={-6 * step}
           aL={[mix(70 + 20 * step, 100, snap), mix(30, 40, snap)]} aR={[mix(140 - 20 * step, 165, snap), mix(-20, -40, snap)]} />
-        <g filter="url(#p2)">
-          <path d={ribbon([[cx - 30, 960 - 0.86 * 300], [cx - 150 - 30 * snap, 960 - 0.86 * (190 + 60 * snap)], [cx - 40, 960 - 0.86 * (100 + 40 * snap)]], 46, 30)} fill={SH.skin} />
-        </g>
       </g>
       {front.map(world)}
       <Ring x={cx} y={cy} r={760} k={lin(f, dn - 1, dn + 30)} col="#ffd36b" w={18} />

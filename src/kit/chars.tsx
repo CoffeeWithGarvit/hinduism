@@ -14,7 +14,7 @@ export type FigProps = {
   pose?: 'stand' | 'sit' | 'kneel'; bend?: number; tilt?: number;
   skin?: string; cloth?: string; cloth2?: string; gown?: boolean;
   head?: 'none' | 'crown' | 'tiara' | 'bun' | 'jata' | 'veil' | 'horns' | 'brahma' | 'horse' | 'turban';
-  headless?: boolean; beard?: string | false; heads?: number; halo?: number; haloCol?: string;
+  headless?: boolean; noLegs?: boolean; beard?: string | false; heads?: number; halo?: number; haloCol?: string;
   aL?: Arm; aR?: Arm; holdL?: React.ReactNode; holdR?: React.ReactNode; holdL2?: React.ReactNode; holdR2?: React.ReactNode; arms4?: boolean; collar?: boolean;
   xray?: number; glowCore?: number;
 };
@@ -40,7 +40,7 @@ export const Halo: React.FC<{x: number; y: number; r: number; k: number; f: numb
 
 export const Figure: React.FC<FigProps> = (p) => {
   const {x, y, s = 1, flip = false, o = 1, d = 1, f = 0, pose = 'stand', bend = 0, tilt = 0, skin = C.sage, cloth = C.white, cloth2 = C.saffron,
-    head = 'none', beard = false, heads = 1, halo = 0, haloCol, aL = [12, 8], aR = [12, 8], holdL, holdR, arms4, collar, gown, xray = 0, glowCore = 0, headless} = p;
+    head = 'none', beard = false, heads = 1, halo = 0, haloCol, aL = [12, 8], aR = [12, 8], holdL, holdR, arms4, collar, gown, xray = 0, glowCore = 0, headless, noLegs} = p;
   const br = 1 + 0.012 * Math.sin(f / 22);
   const hipY = pose === 'stand' ? -300 : pose === 'sit' ? -120 : -190;
   const shY = hipY - 165;
@@ -64,8 +64,11 @@ export const Figure: React.FC<FigProps> = (p) => {
     );
   const arm = (sh: P, a: {el: P; hd: P}, hold: React.ReactNode, angle: number, key: string) => (
     <g key={key}>
-      <path d={ribbon([sh, a.el, a.hd], 34, 26)} fill={skin} />
-      <path d={circ(a.hd[0], a.hd[1], 16)} fill={skin} />
+      <path d={circ(sh[0], sh[1], 27) + ribbon([sh, a.el], 46, 38) + circ(a.el[0], a.el[1], 19) + ribbon([a.el, a.hd], 38, 30)} fill={skin} />
+      <g transform={`translate(${a.hd[0]} ${a.hd[1]}) rotate(${angle})`}>
+        <path d={ell(0, 16, 21, 29) + ribbon([[12, 2], [26, 18], [24, 34]], 12, 8)} fill={skin} />
+        <path d={ribbon([[-17, -2], [17, -2]], 7, 7)} fill={cloth2} opacity={0.85} />
+      </g>
       {hold && <g transform={`translate(${a.hd[0]} ${a.hd[1]}) rotate(${angle - 180})`}>{hold}</g>}
     </g>
   );
@@ -127,7 +130,7 @@ export const Figure: React.FC<FigProps> = (p) => {
     <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s * br})`} opacity={o}>
       {halo > 0 && <Halo x={0} y={hY} r={110} k={halo} f={f} col={haloCol} />}
       <g filter={`url(#p${d})`}>
-        {legs}
+        {!noLegs && legs}
         {upper}
       </g>
       {xray > 0 && <Bones y0={hipY} shY={shY} hY={hY} k={xray} bend={bend} />}
