@@ -22,5 +22,5 @@ export const cue = (n: number, token: string, nth = 0, which: 's' | 'e' = 's'): 
   console.warn('cue not found', n, token);
   return sS(n);
 };
-/** Bhasmasura demo: the hook, 0 to 17.0 s of the mix */
-export const TOTAL_FRAMES = fr(17.0);
+/** full video: last word + 2.5 s */
+export const TOTAL_FRAMES = fr(sentences[sentences.length - 1].e) + 75;

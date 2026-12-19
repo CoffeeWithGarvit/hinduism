@@ -8,22 +8,22 @@ import {ramp, out, pop, mix, lin, clamp, hash} from '../lib/anim';
 import {SceneDef, ck} from './common';
 
 // ---------- Bhasmasura demo: the hook (sentences 1-4)
-const SH = {skin: '#8a9aa8', skinDk: '#64727e', tiger: '#c8842a', tigerDk: '#7a4a1e', hair: '#3a2a2a', throat: '#3c62b8'};
-const DM = {skin: '#3a2c2e', skinDk: '#2a1e20', cloth: '#1f1416', cloth2: '#6e1a18', ember: '#ff5a1e'};
+export const SH = {skin: '#8a9aa8', skinDk: '#64727e', tiger: '#c8842a', tigerDk: '#7a4a1e', hair: '#3a2a2a', throat: '#3c62b8'};
+export const DM = {skin: '#3a2c2e', skinDk: '#2a1e20', cloth: '#1f1416', cloth2: '#6e1a18', ember: '#ff5a1e'};
 
 /** one hard jolt that eases out (never jitter) */
-const shake = (f: number, t: number, amp = 10, dur = 15) => {
+export const shake = (f: number, t: number, amp = 10, dur = 15) => {
   if (f < t || f > t + dur) return {x: 0, y: 0};
   const k = 1 - (f - t) / dur;
   const e = k * k * k, w = (f - t) * 0.42;
   return {x: amp * e * Math.cos(w), y: amp * 1.2 * e * Math.cos(w * 0.8)};
 };
-const addShake = (c: any, ...ss: {x: number; y: number}[]) => ({...c, x: c.x + ss.reduce((a, s) => a + s.x, 0), y: c.y + ss.reduce((a, s) => a + s.y, 0)});
+export const addShake = (c: any, ...ss: {x: number; y: number}[]) => ({...c, x: c.x + ss.reduce((a, s) => a + s.x, 0), y: c.y + ss.reduce((a, s) => a + s.y, 0)});
 const dir = (deg: number): P => [Math.sin((deg * Math.PI) / 180), Math.cos((deg * Math.PI) / 180)];
 const add = (a: P, d: P, l: number): P => [a[0] + d[0] * l, a[1] + d[1] * l];
 
 /** Shiva running, side view, facing right. ph = stride phase (radians) */
-const Runner: React.FC<{x: number; y: number; s?: number; f: number; ph: number; lean?: number; halo?: number; o?: number; fly?: number}> = ({x, y, s = 1, f, ph, lean = 16, halo = 0.7, o = 1, fly = 0}) => {
+export const Runner: React.FC<{x: number; y: number; s?: number; f: number; ph: number; lean?: number; halo?: number; o?: number; fly?: number}> = ({x, y, s = 1, f, ph, lean = 16, halo = 0.7, o = 1, fly = 0}) => {
   const bob = -16 * Math.abs(Math.cos(ph)) * (1 - fly);
   const hip: P = [0, -310 + bob];
   const leg = (k: number, col: string) => {
@@ -87,7 +87,7 @@ const Runner: React.FC<{x: number; y: number; s?: number; f: number; ph: number;
 };
 
 /** endless ridge for scrolling parallax (off = world scroll in px) */
-const Ridge: React.FC<{y: number; amp: number; col: string; off: number; seed?: number; d?: number; o?: number}> = ({y, amp, col, off, seed = 0, d = 1, o = 1}) => {
+export const Ridge: React.FC<{y: number; amp: number; col: string; off: number; seed?: number; d?: number; o?: number}> = ({y, amp, col, off, seed = 0, d = 1, o = 1}) => {
   const pts: P[] = [];
   for (let xx = -900; xx <= 2900; xx += 40) {
     const X = xx + off;
@@ -97,7 +97,7 @@ const Ridge: React.FC<{y: number; amp: number; col: string; off: number; seed?: 
   return <path d={poly(pts)} fill={col} opacity={o} filter={`url(#p${d})`} />;
 };
 /** dead trees and rocks rushing past in front */
-const Snags: React.FC<{y: number; off: number; col: string; per?: number; s?: number; seed?: number}> = ({y, off, col, per = 900, s = 1, seed = 0}) => {
+export const Snags: React.FC<{y: number; off: number; col: string; per?: number; s?: number; seed?: number}> = ({y, off, col, per = 900, s = 1, seed = 0}) => {
   let d = '';
   for (let i = -2; i < 5; i++) {
     const n = Math.floor(off / per) + i;
@@ -114,7 +114,7 @@ const Snags: React.FC<{y: number; off: number; col: string; per?: number; s?: nu
   return <path d={d} fill={col} filter="url(#p3)" />;
 };
 /** speed streaks: torn paper strips flying left */
-const Streaks: React.FC<{f: number; off: number; k: number; col?: string; n?: number; seed?: number}> = ({f, off, k, col = '#f0e0c8', n = 12, seed = 4}) => {
+export const Streaks: React.FC<{f: number; off: number; k: number; col?: string; n?: number; seed?: number}> = ({f, off, k, col = '#f0e0c8', n = 12, seed = 4}) => {
   if (k <= 0.01) return null;
   let d = '';
   for (let i = 0; i < n; i++) {
@@ -126,7 +126,7 @@ const Streaks: React.FC<{f: number; off: number; k: number; col?: string; n?: nu
   return <path d={d} fill={col} opacity={0.35 * k} />;
 };
 /** dust kicked up behind running feet */
-const Dust: React.FC<{x: number; y: number; f: number; k: number; col?: string; n?: number}> = ({x, y, f, k, col = '#8a7a8a', n = 7}) => {
+export const Dust: React.FC<{x: number; y: number; f: number; k: number; col?: string; n?: number}> = ({x, y, f, k, col = '#8a7a8a', n = 7}) => {
   if (k <= 0.01) return null;
   let d = '';
   for (let i = 0; i < n; i++) {
@@ -137,30 +137,34 @@ const Dust: React.FC<{x: number; y: number; f: number; k: number; col?: string; 
   return <path d={d} fill={col} opacity={0.4 * k} filter="url(#p0)" />;
 };
 
-/** the demon's hand, fingers pointing down, fingertips at (x, y) */
-const Hand: React.FC<{x: number; y: number; s?: number; f: number; glow: number; r?: number}> = ({x, y, s = 1, f, glow, r = 0}) => {
-  const fingers: [number, number, number][] = [[-78, 140, -40], [-27, 172, -8], [25, 162, -16], [74, 128, -50]];
-  const veins = ribbon(bez([0, -360], [-20, -300], [10, -260], [-6, -200], 12), 10, 4) + ribbon(bez([-6, -230], [-40, -210], [-60, -190], [-74, -160], 10), 7, 3) +
-    ribbon(bez([-4, -230], [30, -210], [52, -190], [70, -170], 10), 7, 3) + ribbon(bez([-6, -200], [-10, -170], [-20, -150], [-26, -120], 8), 6, 2);
+/** the demon's hand, fingers pointing down, claw tips at (x, y). One connected paper silhouette. */
+export const Hand: React.FC<{x: number; y: number; s?: number; f: number; glow: number; r?: number; curl?: number}> = ({x, y, s = 1, f, glow, r = 0, curl = 0}) => {
+  // [base x, tip x, tip y] - tips near y=0, bases hidden inside the palm
+  const fingers: [number, number, number][] = [[-90, -118, -70], [-30, -36, -6], [30, 34, -20], [90, 112, -88]];
+  const fpath = (i: number) => {
+    const [bx, tx, ty] = fingers[i];
+    const w = 0.04 * Math.sin(f / 9 + i) + 0.25 * curl;
+    const p0: P = [bx, -250], p3: P = [tx + 40 * w * Math.sign(bx), ty - 60 * w];
+    return bez(p0, [bx * 1.05, -170], [tx, ty - 90], p3, 14);
+  };
+  const tips = fingers.map((_, i) => fpath(i)[13]);
+  const claws = tips.map(([cx, cy], i) => poly([[cx - 15, cy - 14], [cx + 15, cy - 14], [cx + 2 * Math.sign(fingers[i][0]), cy + 40]])).join('');
+  const veins = ribbon(bez([0, -420], [-18, -360], [12, -320], [-4, -260], 12), 11, 5) + ribbon(bez([-4, -280], [-40, -250], [-62, -220], [-80, -180], 10), 8, 3) +
+    ribbon(bez([-2, -280], [34, -250], [58, -220], [78, -190], 10), 8, 3) + ribbon(bez([-4, -260], [-10, -220], [-24, -190], [-32, -150], 8), 7, 3);
   const pulse = 0.75 + 0.25 * Math.sin(f / 4);
   return (
     <g transform={`translate(${x} ${y}) scale(${s}) rotate(${r})`}>
       <g filter="url(#p3)">
-        <path d={ribbon([[0, -1900], [0, -360]], 170, 136)} fill={DM.skin} />
-        <path d={superE(0, -250, 118, 128, 3)} fill={DM.skin} />
-        {fingers.map(([fx, len, tip], i) => (
-          <path key={i} d={ribbon(bez([fx, -170], [fx * 1.05, -170 + len * 0.4], [fx * 1.1, -170 + len * 0.8], [fx * 1.12 + tip * 0.1, -170 + len + tip * 0.2], 10), 46, 30)} fill={DM.skin} />
-        ))}
-        <path d={ribbon(bez([104, -270], [160, -220], [176, -160], [150, -100], 10), 50, 30)} fill={DM.skin} />
-        <path d={ribbon([[0, -1900], [0, -380]], 60, 40)} fill={DM.skinDk} opacity={0.6} />
+        <path d={ribbon([[0, -1900], [0, -400]], 190, 160) + superE(0, -300, 138, 150, 3.2) + fingers.map((_, i) => ribbon(fpath(i), 74, 40)).join('') +
+          ribbon(bez([112, -330], [176, -290], [196, -220], [172, -160], 12), 60, 36)} fill={DM.skin} />
+        <path d={claws} fill="#e8dcc4" />
+        <path d={ribbon([[-40, -1900], [-40, -420]], 50, 40)} fill={DM.skinDk} opacity={0.7} />
       </g>
       {glow > 0.01 && (
         <g style={{mixBlendMode: 'screen'}} opacity={clamp(glow)}>
-          <path d={ell(0, -230, 190, 200)} fill="#ff3a14" opacity={0.55 * pulse} filter="url(#soft)" />
+          <path d={ell(0, -260, 210, 220)} fill="#ff3a14" opacity={0.5 * pulse} filter="url(#soft)" />
           <g filter="url(#glow)"><path d={veins} fill="#ff8a3a" opacity={pulse} /></g>
-          {fingers.map(([fx, len, tip], i) => (
-            <path key={i} d={circ(fx * 1.12 + tip * 0.1, -170 + len + tip * 0.2 - 10, 16)} fill="#ffb060" opacity={0.8 * pulse} filter="url(#glow)" />
-          ))}
+          {tips.map(([cx, cy], i) => <path key={i} d={circ(cx, cy + 10, 18)} fill="#ffb060" opacity={0.7 * pulse} filter="url(#glow)" />)}
         </g>
       )}
     </g>
@@ -168,7 +172,7 @@ const Hand: React.FC<{x: number; y: number; s?: number; f: number; glow: number;
 };
 
 /** a shattered head: paper shards flung from (x, y) at frame t */
-const Shatter: React.FC<{x: number; y: number; t: number; f: number; col: string; n?: number; s?: number}> = ({x, y, t, f, col, n = 16, s = 1}) => {
+export const Shatter: React.FC<{x: number; y: number; t: number; f: number; col: string; n?: number; s?: number}> = ({x, y, t, f, col, n = 16, s = 1}) => {
   if (f < t) return null;
   const T = (f - t) / 30;
   let d = '', ash = '';
@@ -403,7 +407,7 @@ const S5: SceneDef = {a: 4, render: (f, s0, s1) => {
           <g key={i}>
             {near > 0.01 && <path d={ell(x, headY(i), 80, 80)} fill="#ff4a1e" opacity={0.35 * near} style={{mixBlendMode: 'screen'}} filter="url(#soft)" />}
             <Figure x={x + 30 * away} y={1000} s={0.7} d={2} f={f + i * 17} pose="kneel" skin={p.skin} cloth={p.cloth} cloth2={p.cloth2} head={p.head} beard={p.beard ?? false}
-              headless={dead} flip={i > 2} bend={i === 2 ? 0 : 14 * Math.abs(away) * (i > 2 ? 1 : 1)} tilt={i === 2 ? 0 : 10 + 12 * Math.abs(away)} aL={[6, 30]} aR={[6, 30]} />
+              headless={dead} flip={i > 2} bend={i === 2 ? 0 : 14 * Math.abs(away) * (i > 2 ? 1 : 1)} tilt={i === 2 ? 0 : 10 + 12 * Math.abs(away)} aL={[4, -8]} aR={[4, -8]} />
             {i === 2 && crack > 0.01 && !dead && (
               <g filter="url(#glow)" opacity={crack}>
                 <path d={ribbon([[x - 4, headY(2) - 24], [x + 6, headY(2) - 4], [x - 6, headY(2) + 8], [x + 4, headY(2) + 22 * crack]], 5, 2) + ribbon([[x + 4, headY(2) - 4], [x + 18 * crack, headY(2) + 4]], 4, 2)} fill="#ff9a3a" />
@@ -415,7 +419,7 @@ const S5: SceneDef = {a: 4, render: (f, s0, s1) => {
       <Shatter x={960} y={headY(2)} t={burst} f={f} col={people[2].skin} n={22} s={1.5} />
       <Ring x={960} y={headY(2)} r={140} k={lin(f, touch - 1, touch + 16)} col="#ffb060" w={8} />
       <Ring x={960} y={headY(2)} r={820} k={lin(f, burst, burst + 30)} col="#ffd0a0" w={22} />
-      <Hand x={hx} y={tipY} s={0.62} f={f} glow={0.5 + 0.5 * ramp(f, ha - 6, touch)} r={4 * Math.sin(f / 15)} />
+      <Hand x={hx} y={tipY} s={0.78} curl={ramp(f, to - 4, touch)} f={f} glow={0.5 + 0.5 * ramp(f, ha - 6, touch)} r={4 * Math.sin(f / 15)} />
       <Particles f={f} col="#ff6a3a" n={24} o={0.5 + 0.4 * flash} speed={30} size={3} seed={51} />
       <Particles f={f} col="#6a5a58" n={16} o={0.4} up={false} speed={18} size={4} seed={52} kind="leaf" />
     </Stage>

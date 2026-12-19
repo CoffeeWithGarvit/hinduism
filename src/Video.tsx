@@ -128,7 +128,7 @@ export const Video: React.FC = () => {
       <Img src={staticFile('vignette.png')} style={{position: 'absolute', inset: 0, width: 1920, height: 1080, mixBlendMode: 'multiply'}} />
       <AbsoluteFill style={{backgroundColor: '#000', opacity: ramp(f, TOTAL_FRAMES - 22, TOTAL_FRAMES - 2)}} />
       <Captions f={f} />
-      <Audio src={staticFile('mix.wav')} />
+      <Audio src={staticFile('mix.flac')} />
     </AbsoluteFill>
   );
 };
