@@ -1,11 +1,13 @@
-import sys, cv2, numpy as np
+"""contact sheet: grid.py out.jpg file|label ... (prints average brightness of each still)"""
+import sys
+from PIL import Image, ImageDraw, ImageStat
 out, items = sys.argv[1], sys.argv[2:]
-tiles = []
+C = 3
+ims = []
 for it in items:
-    f, t = it.split('|')
-    im = cv2.imread(f)
-    cv2.putText(im, t, (12, 36), cv2.FONT_HERSHEY_SIMPLEX, 1.0, (255, 255, 255), 2)
-    tiles.append(im)
-while len(tiles) % 3: tiles.append(np.zeros_like(tiles[0]))
-rows = [np.concatenate(tiles[i:i+3], 1) for i in range(0, len(tiles), 3)]
-cv2.imwrite(out, np.concatenate(rows, 0), [cv2.IMWRITE_JPEG_QUALITY, 82])
+    p, t = it.split('|'); im = Image.open(p).convert('RGB'); b = ImageStat.Stat(im.convert('L')).mean[0]
+    ImageDraw.Draw(im).text((8, 6), f'{t}  b{b:.0f}', fill='white', font_size=22, stroke_width=2, stroke_fill='black'); ims.append(im)
+w, h = ims[0].size; R = -(-len(ims) // C)
+S = Image.new('RGB', (w * C, h * R))
+for i, im in enumerate(ims): S.paste(im, (i % C * w, i // C * h))
+S.save(out, quality=82)

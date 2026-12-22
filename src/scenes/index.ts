@@ -1,6 +1,6 @@
 import {SceneDef} from './common';
-import {BH} from './bh';
-import {BH2} from './bh2';
-import {BH3} from './bh3';
-import {BH4} from './bh4';
-export const SCENES: SceneDef[] = [...BH, ...BH2, ...BH3, ...BH4];
+import {VH1} from './vh1';
+import {VH2} from './vh2';
+import {VH3} from './vh3';
+import {VH4} from './vh4';
+export const SCENES: SceneDef[] = [...VH1, ...VH2, ...VH3, ...VH4];

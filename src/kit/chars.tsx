@@ -87,7 +87,13 @@ export const Figure: React.FC<FigProps> = (p) => {
         <>
           {heads >= 3 && <path d={circ(-78, hY + 6, 40)} fill={skin} />}
           {heads >= 2 && <path d={circ(78, hY + 6, 40)} fill={skin} />}
-          {head === 'brahma' && <path d={circ(-56, hY + 8, 38) + circ(56, hY + 8, 38)} fill={skin} />}
+          {head === 'brahma' && [-1, 1].map((q) => (
+            <g key={q} filter="url(#p0)">
+              <path d={circ(q * 58, hY + 6, 36)} fill="#a85c2a" />
+              <path d={poly([[q * 40, hY + 24], [q * 88, hY + 14], [q * 84, hY + 74]])} fill="#d8ccb8" />
+              <path d={poly([[q * 26, hY - 22], [q * 30, hY - 66], [q * 58, hY - 96], [q * 84, hY - 60], [q * 92, hY - 14]])} fill="#c8922a" />
+            </g>
+          ))}
           <path d={circ(0, hY, 44)} fill={skin} />
           <rect x={-18} y={hY + 36} width={36} height={34} fill={skin} />
         </>
@@ -103,7 +109,7 @@ export const Figure: React.FC<FigProps> = (p) => {
       {(head === 'crown' || head === 'brahma') && (
         <>
           <path d={poly([[-50, hY - 32], [-56, hY - 62], [-42, hY - 80], [-38, hY - 110], [-24, hY - 130], [-20, hY - 158], [0, hY - 210], [20, hY - 158], [24, hY - 130], [38, hY - 110], [42, hY - 80], [56, hY - 62], [50, hY - 32]])} fill={C.gold} />
-          <path d={circ(-46, hY + 14, 9) + circ(46, hY + 14, 9)} fill={C.gold} />
+          {head === 'crown' && <path d={circ(-46, hY + 14, 9) + circ(46, hY + 14, 9)} fill={C.gold} />}
         </>
       )}
       {head === 'tiara' && <path d={poly([[-44, hY - 30], [-40, hY - 62], [-20, hY - 50], [0, hY - 84], [20, hY - 50], [40, hY - 62], [44, hY - 30]])} fill={C.gold} />}

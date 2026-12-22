@@ -20,7 +20,7 @@ const WINS: Win[] = SCENES.map((sc, i) => {
 });
 
 // ---------- captions
-const KEY = new Set(['shiva', 'demon', 'hand', 'head', 'destruction', 'die', 'universes', 'dance', 'earth', 'sky']);
+const KEY = new Set(['vishnu', 'head', 'laugh', 'bow', 'horse', 'ants', 'vamri', 'lakshmi', 'goddess', 'hayagriva', 'sun', 'curse', 'demon']);
 const norm = (w: string) => w.toLowerCase().replace(/[^a-z']/g, '').replace(/'s$/, '');
 type Chunk = {ids: number[]; s: number; e: number};
 const CHUNKS: Chunk[] = (() => {

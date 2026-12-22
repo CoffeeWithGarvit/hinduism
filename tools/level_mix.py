@@ -38,6 +38,7 @@ def ceiling(under, gap):
 def ride_curve(x, ceil):
     _, L = momentary(x)
     g_db = np.minimum(0, ceil - L)
+    g_db = np.lib.stride_tricks.sliding_window_view(np.pad(g_db, 12, mode='edge'), 25).min(1)  # look ahead 0.12 s so fast hits never poke through
     out = np.empty_like(g_db); cur = 0.0; a = np.exp(-0.01 / 0.02); r = np.exp(-0.01 / 0.3)
     for i, t in enumerate(g_db):
         cur = a * cur + (1 - a) * t if t < cur else r * cur + (1 - r) * t
@@ -45,18 +46,21 @@ def ride_curve(x, ceil):
     return x * 10 ** (np.interp(np.arange(len(x)), idx, out) / 20)
 # Garvit 2026-12-16: score and sfx 15% higher (x1.15 amplitude = +1.2 dB) than the v3 levels
 B = 20 * np.log10(1.15)
-m2 = ride_curve(m, ceiling(16 - B, -32 + B))
-s2 = ride_curve(s, ceiling(8 - B, -24 + B))
+m2 = ride_curve(m, ceiling(18, -34))  # Bhasmasura: Garvit wants the bgm lower, words always clear
+s2 = ride_curve(s, ceiling(8, -24))
 mix = v + m2 + s2
 # peak limiter, 5 ms lookahead
 pk = np.abs(mix); lim = 10 ** (-2.0 / 20)
 need = np.minimum(1, lim / np.maximum(pk, 1e-9))
 la = int(0.005 * SR)
-g = np.empty_like(need); cur = 1.0; rel = np.exp(-1 / (0.08 * SR))
-win = np.lib.stride_tricks.sliding_window_view(np.pad(need, (0, la), constant_values=1), la + 1).min(1)
-for i, t in enumerate(win):
+B32 = 32; n32 = -(-N // B32)  # work in 32-sample blocks: same limiter, much faster
+nb = np.pad(need, (0, n32 * B32 - N), constant_values=1).reshape(n32, B32).min(1)
+k = la // B32 + 1; nb = np.lib.stride_tricks.sliding_window_view(np.pad(nb, (1, k), constant_values=1), k + 2).min(1)
+gb = np.empty(n32); cur = 1.0; rel = np.exp(-B32 / (0.08 * SR))
+for i, t in enumerate(nb):
     cur = t if t < cur else rel * cur + (1 - rel) * t
-    g[i] = cur
+    gb[i] = cur
+g = np.minimum(np.interp(np.arange(N), np.arange(n32) * B32 + B32 / 2, gb), 1)
 mix *= g
 mix *= 10 ** ((-17.01 - meter.integrated_loudness(mix)) / 20)  # mono measured; dual-mono stereo reads +3 dB = -14
 mix = np.clip(mix, -lim, lim)
