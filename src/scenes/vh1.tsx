@@ -73,7 +73,7 @@ const H3 = sc(4, null, (f, s0, s1) => {
 const H4 = sc(5, null, (f, s0, s1) => {
   const d = c(5, 'drops'), sk = c(5, 'sky'), u = lin(f, d, sk + 10), y = mix(270, 930, u * u), dk = ramp(f, sk - 6, sk + 20);
   return {
-    a: 'dawn', b: 'dark', k: dk, cam: [[s0, {z: 1.0}], [d, {z: 1.05, y: 480}], [s1 + 10, {z: 1.1, y: 580}]], sh: [[sk + 8, 16]], pc: '#ffd36b', L: [{x: 960, y, r: 560, c: '#ffb43a', k: 0.8 * (1 - 0.6 * dk)}],
+    a: 'dawn', b: 'dark', k: dk, cam: [[s0, {z: 1.0}], [d, {z: 1.05, y: 480}], [s1 + 10, {z: 1.1, y: 580}]], sh: [[sk + 8, 16]], pc: '#ffd36b', L: [{x: 960, y, r: 560, c: '#ffb43a', k: 0.8 * (1 - 0.3 * dk)}, {x: 960, y: 420, r: 800, c: '#8a78b0', k: 0.6 * dk}],
     el: <>
       <g opacity={0.9}><path d={ribbon([[960, 200], [960, y]], 30, 170)} fill="#ffcf80" opacity={0.35 * u * (1 - dk)} /></g>
       <Glow x={960} y={y} r={230} k={0.7 * (1 - dk * 0.7)} col="#ff9a3a" />
@@ -90,7 +90,7 @@ const H5 = sc(6, null, (f, s0, s1) => {
   const k = ramp(f, li - 10, li + 24);
   return {
     a: 'dark', b: 'void', k, cam: [[s0, {z: 0.95, y: 520}], [pr, {z: 1.0, y: 520}], [ex, {z: 1.25, y: 560}], [no, {z: 1.4, y: 520}], [ne + 6, {z: 1.95, y: 480}], [s1 + 10, {z: 2.0, y: 480}]], sh: [[no, 10]], pc: '#c9b8ff',
-    L: [{x: 960, y: 470, r: 640, k: 0.25 + 0.6 * k}, {x: 960, y: 470, r: 260, c: '#ff9a4a', k: 0.7 * ramp(f, no - 4, ne)}],
+    L: [{x: 960, y: 470, r: 640, k: 0.6 + 0.25 * k}, {x: 960, y: 470, r: 260, c: '#ff9a4a', k: 0.7 * ramp(f, no - 4, ne)}],
     el: <>
       <Ridge y={800} amp={110} col="#272044" off={300} seed={2} />
       <Gnd y={880} col="#2f2752" />
@@ -107,7 +107,7 @@ const H6 = sc(7, null, (f, s0, s1) => {
   return {
     m: 'dawn', cam: [[s0, {z: 1.0, y: 520}], [fi, {z: 1.15, y: 540}], [s1 + 10, {z: 1.3, y: 540}]], pc: '#fff0c0', L: [{x: 960, y: 560, r: 560, c: '#fff0c0', k: 0.4 + 0.5 * ramp(f, de, pu)}],
     el: <>
-      {Array.from({length: 12}, (_, i) => { const k = pop(f, de - 14 + i * 3, 14); return f < de - 14 + i * 3 ? null : <g key={i} opacity={i ? 0.55 : 1}><Manuscript x={960 + (i % 2 ? 1 : -1) * (i ? 330 + 70 * (i % 3) : 0)} y={i ? 880 - 58 * i : 560} s={(i ? 0.7 : 1.5) * k} glow={i ? 0 : 0.8} /></g>; })}
+      {Array.from({length: 12}, (_, i) => { const k = pop(f, s0 - 6 + i * 4, 14); return f < s0 - 6 + i * 4 ? null : <g key={i} opacity={i ? 0.55 : 1}><Manuscript x={960 + (i % 2 ? 1 : -1) * (i ? 330 + 70 * (i % 3) : 0)} y={i ? 880 - 58 * i : 560} s={(i ? 0.7 : 1.5) * k} glow={i ? 0 : 0.8} /></g>; })}
       <g opacity={ramp(f, de - 4, de + 10)}><Tag x={960} y={730} text="Devi Bhagavata Purana" size={44} /></g>
       <g opacity={ramp(f, fi - 4, fi + 8)} transform={`translate(960 330) scale(${f < fi - 4 ? 0.01 : pop(f, fi - 4, 14)})`}><Tag x={0} y={0} text="Book 1, Chapter 5" size={46} /></g>
       <Ring x={960} y={560} r={640} k={lin(f, fi, fi + 28)} />
@@ -149,7 +149,7 @@ const Q3 = sc(10, null, (f, s0, s1) => {
     m: 'storm', cam: [[s0, {z: 1.0, y: 500}], [se, {z: 1.1, y: 620}], [ki + 4, {z: 1.75, y: 820, x: 1000}], [s1 + 10, {z: 1.85, y: 820, x: 1040}]], pc: '#d8ecff', L: [{x: 960, y: 380, r: 700, k: 0.6}, {x: 1000, y: 860, r: 420, c: '#ffcf80', k: 0.8 * ramp(f, se, ki)}],
     el: <>
       <Clouds f={f} y={760} col="#2a4658" n={9} r={120} seed={6} />
-      <Gods xs={[430, 690, 960, 1230, 1490]} y={820} s={0.95} f={f} t={go - 8} gap={3} aR={[mix(12, 70, out(f, se - 4, se + 10)), 0]} />
+      <Gods xs={[430, 690, 960, 1230, 1490]} y={820} s={0.95} f={f} t={s0 - 16} gap={3} aR={[mix(12, 70, out(f, se - 4, se + 10)), 0]} />
       <Gnd y={820} col="#4a5a5a" />
       <g opacity={ramp(f, se, se + 14)}><AntLine x0={400} x1={1700} y={900} n={11} s={0.55} f={f} speed={2.4} /></g>
     </>,
@@ -224,7 +224,7 @@ const F3 = sc(15, null, (f, s0, s1) => {
     el: <>
       <Army y={880} f={f} k={ramp(f, s0, m + 24)} n={13} s={0.55} col="#8a5a34" />
       <Gnd y={890} col="#5f411f" />
-      <Manuscript x={960} y={560} s={1.7 * pop(f, m - 6, 16)} glow={0.9} />
+      <Manuscript x={960} y={560} s={1.7 * (f < s0 - 8 ? 0.01 : pop(f, s0 - 8, 18))} glow={0.9} />
       <g opacity={ramp(f, m, m + 10)}><Tag x={960} y={745} text="Mahabharata" size={46} /></g>
     </>,
   };
@@ -241,7 +241,7 @@ const F4 = sc(16, null, (f, s0, s1) => {
     m: 'forge', cam: [[s0, {z: 1.0, y: 510}], [ho, {z: 1.08, x: 860, y: 500}], [hd, {z: 1.12, x: 1080, y: 500}], [s1 + 10, {z: 1.2, x: 1120, y: 490}]], sh: [[hd, 8]], pc: '#ffb060', L: [{x: 620, y: 500, r: 440, k: 0.6}, {x: 1300, y: 500, r: 440, k: 0.7 * ramp(f, wh, hd)}],
     el: <>
       <Hills y={900} amp={70} col="#5c2a26" f={f} seed={4} />
-      {card(620, Math.min(nv, ho - 14), <HorseHead x={-30} y={210} s={1.9} f={f} />, 0)}
+      {card(620, s0, <HorseHead x={-30} y={210} s={1.9} f={f} />, 0)}
       {card(1300, wh, <g opacity={ramp(f, wh, hd)}><VHead x={0} y={110} s={1.75} f={f} col="#cdb68c" o={0.35} /><path d={circ(0, 100, 118)} fill="none" stroke="#8a3a22" strokeWidth={9} strokeDasharray="26 20" strokeDashoffset={-f} /></g>, 1)}
       <Ring x={1300} y={500} r={520} k={lin(f, hd, hd + 26)} col="#ffb060" />
     </>,

@@ -5,7 +5,7 @@ import {Gods} from './vh1';
 import {cue as c, sS} from '../lib/time';
 import {ramp, out, pop, mix, lin, hash} from '../lib/anim';
 import {SleepV, VHead, GreatBow, Vishnu, Shiva, Brahma, God, Ant, AntLine, DemonH, Lakshmi, Goddess, Lion, Brihaspati, Flash, Meteors, Tear, V, mixHex, blob} from '../kit/vhkit';
-import {Altar, Peaks} from '../kit/bhkit';
+import {Altar, Peaks, handAt} from '../kit/bhkit';
 import {Ring, Clouds, Hills, Sword, Lotus, Bolt} from '../kit/props';
 import {Halo, C} from '../kit/chars';
 import {Ridge, Dust, Shatter} from './bh';
@@ -40,7 +40,7 @@ const BowFoot: React.FC<{x: number; y: number; s?: number; eat: number; f: numbe
 // 34-36 Brahma has an idea, and makes something very small
 const A1 = sc(34, null, (f, s0, s1) => {
   const br = c(34, 'brahma'), id = c(34, 'idea'), nm = c(35, 'name'), cr = c(36, 'creates'), sm = c(36, 'small'), k = out(f, cr - 8, cr + 14);
-  const hx = 960 + 168, hy = 610;
+  const [hx, h0] = handAt(960, 920, 1.12, [40, 40], 'R'), hy = h0 - 6;
   return {
     m: 'heaven', cam: [[s0, {z: 1.0, y: 520}], [id, {z: 1.15, y: 460}], [cr, {z: 1.2, x: 1000, y: 520}], [s1 + 10, {z: 2.3, x: hx, y: hy - 20}]], pc: '#ffd77a', L: [{x: 960, y: 400, r: 460, k: 0.6}, {x: hx, y: hy - 40, r: 260, c: '#fff0c0', k}],
     el: <>
@@ -114,11 +114,11 @@ const A5 = sc(42, null, (f, s0, s1) => {
 const A6 = sc(44, null, (f, s0, s1) => {
   const sl = c(44, 'sleep'), si = c(44, 'sin'), pa = c(45, 'parting'), mo = c(45, 'mother'), ch = c(45, 'child'), k = ramp(f, pa, ch + 14), show = ramp(f, sS(45) - 12, sS(45) + 4);
   return {
-    a: 'void', b: 'storm', k: show, cam: [[s0, {z: 1.15, y: 560}], [si, {z: 1.3, y: 540}], [sS(45), {z: 1.05, y: 540}], [s1 + 10, {z: 1.0, y: 540}]], sh: [[si, 10]], pc: '#d8ecff', L: [{x: 960, y: 480, r: 560, c: mixHex('#c9b8ff', '#ffe0b0', show), k: 0.7}],
+    a: 'void', b: 'storm', k: show, cam: [[s0, {z: 1.15, y: 560}], [si, {z: 1.3, y: 540}], [sS(45), {z: 1.05, y: 540}], [s1 + 10, {z: 1.0, y: 540}]], sh: [[si, 10]], pc: '#d8ecff', L: [{x: 960, y: 480, r: 560, c: mixHex('#c9b8ff', '#ffe0b0', show), k: 0.7}, {x: 960, y: 420, r: 620, c: '#ff5a3a', k: 0.9 * ramp(f, si - 26, si) * (1 - show)}],
     el: <>
       <Ridge y={810} amp={110} col={mixHex('#272044', '#2a4658', show)} off={300} seed={2} />
       <Gnd y={900} col={mixHex('#2f2752', '#2a4252', show)} />
-      {show < 0.99 && <g opacity={1 - show}><SleepV x={960} y={910} s={1.3} f={f} halo={0.4 + 0.4 * pulse(f, sl, 6, 30)} /><Ant x={420} y={905} s={1.2} f={f} no={0.6} /><Ant x={1500} y={905} s={1.2} f={f} flip no={0.6} ph={3} /><Ring x={960} y={440} r={560} k={lin(f, si, si + 26)} col="#ff8a5a" w={16} /></g>}
+      {show < 0.99 && <g opacity={1 - show}>{ramp(f, si - 30, si) > 0.01 && <g opacity={0.4 * ramp(f, si - 30, si)} transform="translate(960 1010) scale(2)"><SleepV x={0} y={0} f={f} lean={0} bow={false} halo={1} /></g>}<SleepV x={960} y={910} s={1.3} f={f} halo={0.4 + 0.4 * pulse(f, sl, 6, 30)} /><Ant x={420} y={905} s={1.2} f={f} no={0.6} /><Ant x={1500} y={905} s={1.2} f={f} flip no={0.6} ph={3} /><Ring x={960} y={440} r={560} k={lin(f, si, si + 26)} col="#ff8a5a" w={16} /></g>}
       <g opacity={show}>
         <path d={poly([[960 - 6 - 210 * k, 1400], [960 - 6 - 190 * k, 900], [960 + 6 + 190 * k, 900], [960 + 6 + 210 * k, 1400]])} fill="#0f2028" />
         <Lakshmi x={820 - 260 * k} y={910} s={1.0} f={f} cloth="#c8743a" cloth2="#e8b23a" head="veil" halo={0.3} aR={[mix(40, 84, k), 0]} bend={5 * k} o={ramp(f, sS(45) - 8, mo)} />

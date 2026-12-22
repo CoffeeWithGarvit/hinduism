@@ -103,7 +103,7 @@ const B1 = sc(134, null, (f, s0, s1) => {
 });
 // 136 it falls into the salt ocean; no one brought it back
 const B2 = sc(136, null, (f, s0, s1) => {
-  const fa = c(136, 'falls'), oc = c(136, 'ocean'), ch = c(136, 'chapter'), nv = c(136, 'never'), br = c(136, 'brought'), u = lin(f, fa - 10, oc), si = ramp(f, oc, br + 30), hy = u < 1 ? mix(-60, 640, u * u) : mix(640, 1330, si);
+  const fa = c(136, 'falls'), oc = c(136, 'ocean'), ch = c(136, 'chapter'), nv = c(136, 'never'), br = c(136, 'brought'), u = lin(f, fa - 10, oc), si = ramp(f, oc, br + 30), hy = u < 1 ? mix(130 + 14 * Math.sin(f / 12) * (1 - u), 640, u * u) : mix(640, 1330, si);
   return {
     m: 'storm', cam: [[s0, {z: 1.0, y: 440}], [oc, {z: 1.08, y: 560}], [nv, {z: 1.05, y: 960}], [s1 + 10, {z: 1.2, y: 1130}]], sh: [[oc, 20]], pc: '#bfe4ff', L: [{x: 960, y: hy, r: 400, c: '#ffd77a', k: 0.85}, {x: 960, y: 260, r: 700, k: 0.5}, {x: 960, y: 1200, r: 900, c: '#5ab0c8', k: 0.5 * si}],
     el: <><Clouds f={f} y={150} col="#335266" n={9} r={120} seed={4} />
@@ -127,7 +127,7 @@ const B3 = sc(137, null, (f, s0, s1) => {
   return {
     m: 'heaven', cam: [[s0, {z: 0.95, y: 520}], [s1 + 10, {z: 1.25, y: 540}]], sh: [[sh, 6]], pc: '#ffd77a', L: [{x: 960, y: 560, r: 620, c: '#ffe0a0', k: 0.85}],
     el: <><Gnd y={905} col="#4e351a" />
-      {[0, 1, 2, 3].map((i) => { const k = out(f, ol - 16 + i * 6, ol + 14 + i * 6), w = 860 - i * 170, h = 800 - i * 150; return <g key={i} opacity={k} filter="url(#p2)"><path d={`M${960 - w},920 L${960 - w},${920 - h * 0.6} Q${960 - w},${920 - h} 960,${920 - h - 60} Q${960 + w},${920 - h} ${960 + w},${920 - h * 0.6} L${960 + w},920 L${960 + w - 90},920 L${960 + w - 90},${920 - h * 0.58} Q${960 + w - 90},${920 - h + 80} 960,${920 - h + 40} Q${960 - w + 90},${920 - h + 80} ${960 - w + 90},${920 - h * 0.58} L${960 - w + 90},920Z`} fill={['#5f411f', '#7a5428', '#96692f', '#b07f38'][i]} /></g>; })}
+      {[0, 1, 2, 3].map((i) => { const k = out(f, s0 - 14 + i * 9, s0 + 12 + i * 9), w = 860 - i * 170, h = 800 - i * 150; return <g key={i} opacity={k} filter="url(#p2)"><path d={`M${960 - w},920 L${960 - w},${920 - h * 0.6} Q${960 - w},${920 - h} 960,${920 - h - 60} Q${960 + w},${920 - h} ${960 + w},${920 - h * 0.6} L${960 + w},920 L${960 + w - 90},920 L${960 + w - 90},${920 - h * 0.58} Q${960 + w - 90},${920 - h + 80} 960,${920 - h + 40} Q${960 - w + 90},${920 - h + 80} ${960 - w + 90},${920 - h * 0.58} L${960 - w + 90},920Z`} fill={['#5f411f', '#7a5428', '#96692f', '#b07f38'][i]} /></g>; })}
       <Manuscript x={960} y={630} s={1.15 * (f < sh - 14 ? 0.01 : pop(f, sh - 14, 18))} glow={0.9} label={f > sh ? 'Shatapatha Brahmana' : undefined} />
       <Ring x={960} y={630} r={700} k={lin(f, sh, sh + 30)} />
     </>,

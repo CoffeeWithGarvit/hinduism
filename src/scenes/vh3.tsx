@@ -266,6 +266,8 @@ const D1 = sc(103, null, (f, s0, s1) => {
       <Gods xs={[240, 520, 1400, 1680]} y={920} s={0.9} f={f} t={s0 - 30} tilt={mix(0, -6, sh)} />
       <SleepV x={960} y={905} s={0.85} f={f} headless bow={false} />
       <g filter="url(#p3)">{[-1, 1].map((q) => <path key={q} d={poly([[960 + q * mix(1150, 6, sh), -700], [960 + q * 2200, -700], [960 + q * 2200, 1500], [960 + q * mix(1150, 6, sh), 1500]])} fill={q < 0 ? '#6e2228' : '#7a2a30'} />)}{[-1, 1].map((q) => [0, 1, 2, 3].map((i) => <path key={q + '-' + i} d={ribbon([[960 + q * (mix(1150, 6, sh) + 120 + i * 220), -700], [960 + q * (mix(1150, 6, sh) + 130 + i * 220), 1500]], 26, 26)} fill="#4e161c" opacity={0.6} />))}</g>
+      {[0, 1, 2].map((i) => { const v = c(104, 'voice'), u = ((f - v + i * 12) % 36) / 36; return f > v - 4 ? <path key={i} d={circ(960, 420, 40 + 420 * u)} fill="none" stroke="#ffd36b" strokeWidth={14 * (1 - u) + 2} opacity={(1 - u) * ramp(f, v - 4, v + 6)} /> : null; })}
+      <Glow x={960} y={420} r={220} k={0.9 * ramp(f, c(104, 'but') - 6, c(104, 'voice') + 6)} />
       <Ring x={960} y={160} r={1000} k={lin(f, no, no + 30)} w={20} />
     </>,
   };
@@ -274,9 +276,10 @@ const D1 = sc(103, null, (f, s0, s1) => {
 const D2 = sc(105, null, (f, s0, s1) => {
   const se = c(105, 'second'), nm = c(106, 'name'), ha = c(106, 'hayagriva'), de = c(107, 'demon'), k = ramp(f, ha - 6, ha + 14);
   return {
-    a: 'heaven', b: 'gore', k: ramp(f, se, ha), cam: [[s0, {z: 1.0, y: 540}], [ha, {z: 1.15, y: 470}], [s1 + 10, {z: 1.4, y: 430}]], sh: [[ha, 14], [de, 18]], pc: '#ff8a4a', L: [{x: 960, y: 440, r: 620, c: '#ff8a4a', k: 0.4 + 0.5 * k}, {x: 960, y: 700, r: 900, c: '#a8d08a', k: 0.25 * k}],
+    a: 'heaven', b: 'gore', k: ramp(f, se, ha), cam: [[s0, {z: 1.0, y: 500}], [ha, {z: 1.15, y: 470}], [s1 + 10, {z: 1.4, y: 430}]], sh: [[ha, 14], [de, 18]], pc: '#ff8a4a', L: [{x: 960, y: 440, r: 620, c: '#ff8a4a', k: 0.75 + 0.2 * k}, {x: 960, y: 700, r: 900, c: '#a8d08a', k: 0.25 * k}],
     el: <><Ridge y={820} amp={120} col="#3a1a16" off={300} seed={5} /><Gnd y={905} col="#3a1614" />
-      <DemonH x={960} y={920} s={1.22} f={f} skin={mixHex('#1c0e10', '#4a6a44', k)} cloth={mixHex('#1c0e10', '#2a1a1e', k)} cloth2={mixHex('#1c0e10', '#8a2a1e', k)} aL={[mix(20, 60, ramp(f, de - 6, de + 6)), mix(10, 70, ramp(f, de - 6, de + 6))]} aR={[mix(20, 60, ramp(f, de - 6, de + 6)), mix(10, 70, ramp(f, de - 6, de + 6))]} halo={0.5 * k} haloCol="#ff7a3a" o={ramp(f, se, nm)} />
+      <DemonH x={960} y={mix(1130, 920, out(f, s0 - 6, nm))} s={1.22} f={f} skin={mixHex('#1c0e10', '#4a6a44', k)} cloth={mixHex('#1c0e10', '#2a1a1e', k)} cloth2={mixHex('#1c0e10', '#8a2a1e', k)} aL={[mix(20, 60, ramp(f, de - 6, de + 6)), mix(10, 70, ramp(f, de - 6, de + 6))]} aR={[mix(20, 60, ramp(f, de - 6, de + 6)), mix(10, 70, ramp(f, de - 6, de + 6))]} halo={0.5 * k} haloCol="#ff7a3a" o={ramp(f, s0 - 8, s0 + 10)} />
+      {[0, 1].map((i) => <path key={i} d={circ(960, 420, 250 + i * 70)} fill="none" stroke={i ? '#ff8a4a' : '#ffd36b'} strokeWidth={14} strokeDasharray="60 26" strokeDashoffset={(i ? -3 : 3) * f} opacity={(i ? ramp(f, se - 4, se + 8) : ramp(f, s0, s0 + 10)) * (1 - ramp(f, ha - 8, ha + 6))} />)}
       <g opacity={ramp(f, ha, ha + 10)}><Tag x={960} y={745} text="Hayagriva" size={56} /></g>
       <Ring x={960} y={420} r={760} k={lin(f, de, de + 28)} col="#ff8a4a" w={18} />
     </>,
@@ -320,7 +323,7 @@ const D5 = sc(110, null, (f, s0, s1) => {
       <g opacity={1 - k}><DemonH x={560} y={920} s={1.2} f={f} aL={[mix(20, 140, out(f, im - 8, im + 6)), 10]} aR={[mix(20, 140, out(f, im - 8, im + 6)), 10]} halo={0.6 * pulse(f, im, 6, 40)} haloCol="#ffd36b" />
         <Goddess x={1280} y={915} s={1.08} f={f} aL={[mix(30, 76, ramp(f, re - 6, re + 6)), mix(20, 50, ramp(f, re - 6, re + 6))]} holdL={null} /></g>
       <g opacity={k}><g transform={`translate(960 905) rotate(${10 * w * Math.sin(w * 3)})`} filter="url(#p1)">
-        <path d={ribbon(bez([0, 0], [-20, -160], [20, -300], [40 * w, -420 + 120 * w], 20, Math.max(0.05, ramp(f, sS(112) - 6, bo + 4))), 26, 14)} fill={mixHex('#6a8a3a', '#6a4a2a', w)} />
+        <path d={ribbon(bez([0, 0], [-20, -160], [20, -300], [40 * w, -420 + 120 * w], 20, Math.max(0.05, 0.25 + 0.75 * out(f, sS(112) - 6, bo + 4))), 26, 14)} fill={mixHex('#6a8a3a', '#6a4a2a', w)} />
         {ramp(f, bo - 2, bo + 8) > 0.02 && Array.from({length: 9}, (_, i) => { const a = -Math.PI / 2 + (i - 4) * (0.34 + 0.3 * w), q = pop(f, bo - 4, 16) * (1 - 0.3 * w); return <path key={i} d={ribbon([[40 * w, -420 + 120 * w], [40 * w + Math.cos(a) * 170 * q, -420 + 120 * w + Math.sin(a) * 170 * q + 90 * w]], 20, 74 * (1 - 0.5 * w))} fill={mixHex(i % 2 ? '#f0a0a8' : '#e0708a', '#5a3a34', w)} />; })}
       </g>{f > di && Array.from({length: 9}, (_, i) => { const u = lin(f, di + i * 3, di + 50 + i * 3); return <path key={i} d={ell(1000 + (i - 4) * (26 + 60 * u) + 40 * Math.sin(u * 6 + i), 560 + 70 * hash(i, 7) + 330 * u * u, 22, 12)} fill="#8a5a50" opacity={1 - ramp(u, 0.8, 1)} filter="url(#p0)" />; })}</g>
     </>,
