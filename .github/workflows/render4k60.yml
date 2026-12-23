@@ -59,10 +59,8 @@ jobs:
           ls chunks | sort | sed 's/^/file chunks\//' > list.txt
           ffmpeg -v error -f concat -safe 0 -i list.txt -i public/mix.flac -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -shortest -movflags +faststart vishnu_4k60.mp4
           ls -la vishnu_4k60.mp4
-          ffmpeg -v error -i vishnu_4k60.mp4 -vf scale=1920:1080:flags=lanczos -r 60 -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p -c:a copy -movflags +faststart vishnu_1080p60.mp4
       - name: upload the video (split if over the 2 GB asset limit)
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |
           F=vishnu_4k60.mp4
           if [ $(stat -c %s $F) -gt 2000000000 ]; then split -b 1900M -d $F $F.part; gh release upload $REL $F.part* --clobber -R ${{ github.repository }}; else gh release upload $REL $F --clobber -R ${{ github.repository }}; fi
-          gh release upload $REL vishnu_1080p60.mp4 --clobber -R ${{ github.repository }}
