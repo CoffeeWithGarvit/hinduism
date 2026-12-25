@@ -1,1045 +1,1059 @@
 [
 {
 "a": 0,
-"b": 7,
+"b": 9,
 "s": 0.0,
-"e": 3.78,
-"text": "A bowstring snaps, and Vishnu's head is gone."
+"e": 3.84,
+"text": "Shiva has just fired a single arrow at three cities."
 },
 {
-"a": 8,
-"b": 12,
-"s": 4.42,
-"e": 5.96,
-"text": "Torn away while he slept."
-},
-{
-"a": 13,
-"b": 15,
-"s": 6.64,
-"e": 7.81,
-"text": "The earth shakes."
-},
-{
-"a": 16,
+"a": 10,
 "b": 20,
-"s": 8.16,
-"e": 9.93,
-"text": "The sea climbs its shores."
+"s": 4.09,
+"e": 7.57,
+"text": "It has not landed yet, and already he is crying out."
 },
 {
 "a": 21,
-"b": 27,
-"s": 10.39,
-"e": 12.26,
-"text": "The sun drops out of the sky."
+"b": 23,
+"s": 8.14,
+"e": 9.06,
+"text": "Shame on me."
 },
 {
-"a": 28,
-"b": 51,
-"s": 13.0,
-"e": 22.0,
-"text": "And when the darkness lifts, the gods find the preserver of the universe sitting exactly where they left him, with nothing above his neck."
+"a": 24,
+"b": 26,
+"s": 9.25,
+"e": 10.04,
+"text": "Shame on me."
 },
 {
-"a": 52,
+"a": 27,
+"b": 46,
+"s": 11.01,
+"e": 17.41,
+"text": "This is the moment of his most famous victory, and the Matsya Purana puts those words in his own mouth."
+},
+{
+"a": 47,
+"b": 52,
+"s": 17.87,
+"e": 19.62,
+"text": "So who was inside those cities?"
+},
+{
+"a": 53,
 "b": 63,
-"s": 23.07,
-"e": 27.07,
-"text": "This is in the Devi Bhagavata Purana, in its very first book."
+"s": 20.07,
+"e": 23.78,
+"text": "Why had Shiva refused to attack them, and then refused again?"
 },
 {
 "a": 64,
-"b": 70,
-"s": 27.99,
-"e": 29.7,
-"text": "So who could do that to Vishnu?"
+"b": 73,
+"s": 24.36,
+"e": 26.96,
+"text": "What did the gods do to get that arrow fired?"
 },
 {
-"a": 71,
-"b": 78,
-"s": 30.44,
-"e": 32.54,
-"text": "Why did it begin with a single laugh?"
+"a": 74,
+"b": 87,
+"s": 27.38,
+"e": 30.36,
+"text": "And who did he try to save, while it was still in the air?"
 },
 {
-"a": 79,
-"b": 86,
-"s": 33.15,
-"e": 35.65,
-"text": "Why did the gods themselves send the killers?"
+"a": 88,
+"b": 93,
+"s": 31.0,
+"e": 32.35,
+"text": "You may know the short version."
 },
 {
-"a": 87,
-"b": 102,
-"s": 36.25,
-"e": 40.92,
-"text": "And why, when it was over, did the head they gave him belong to a horse?"
+"a": 94,
+"b": 100,
+"s": 32.77,
+"e": 36.59,
+"text": "Three demons, three flying cities, one arrow."
 },
 {
-"a": 103,
-"b": 109,
-"s": 41.83,
-"e": 43.12,
-"text": "You may have seen him that way."
+"a": 101,
+"b": 119,
+"s": 37.09,
+"e": 44.91,
+"text": "Evil burns, the gods cheer, and Shiva gets a new name, Tripurantaka, the one who ended the three cities."
 },
 {
-"a": 110,
-"b": 122,
-"s": 43.71,
-"e": 49.66,
-"text": "Hayagriva, the horse-headed Vishnu, white as the moon, the lord of all knowledge."
+"a": 120,
+"b": 135,
+"s": 45.55,
+"e": 50.27,
+"text": "But the Shiva Purana tells you something about those demons that the short version leaves out."
 },
 {
-"a": 123,
-"b": 146,
-"s": 50.57,
-"e": 58.07,
-"text": "In the version most people hear, two demons steal the Vedas, and Vishnu takes the form of a horse-headed god to bring them back."
+"a": 136,
+"b": 138,
+"s": 50.81,
+"e": 52.3,
+"text": "They loved Shiva."
 },
 {
-"a": 147,
-"b": 151,
-"s": 58.59,
-"e": 60.07,
-"text": "The Mahabharata tells it too."
+"a": 139,
+"b": 143,
+"s": 53.04,
+"e": 54.67,
+"text": "It starts with three brothers."
 },
 {
-"a": 152,
-"b": 165,
-"s": 60.7,
-"e": 64.95,
-"text": "But that version never explains the horse, or what happened to his own head."
+"a": 144,
+"b": 158,
+"s": 55.06,
+"e": 61.07,
+"text": "Their father was Taraka, the demon who terrified heaven, and he was killed by Skanda."
 },
 {
-"a": 166,
-"b": 169,
-"s": 65.68,
-"e": 67.23,
-"text": "The Devi Bhagavata does."
+"a": 159,
+"b": 161,
+"s": 61.63,
+"e": 62.6,
+"text": "Remember that name."
 },
 {
-"a": 170,
-"b": 179,
-"s": 67.86,
-"e": 70.97,
-"text": "And it begins with a god who is simply tired."
+"a": 162,
+"b": 166,
+"s": 63.04,
+"e": 65.17,
+"text": "Skanda is Shiva's own son."
 },
 {
-"a": 180,
-"b": 187,
-"s": 71.96,
-"e": 75.04,
-"text": "Vishnu has been fighting for ten thousand years."
+"a": 167,
+"b": 182,
+"s": 65.86,
+"e": 71.18,
+"text": "The brothers go to a cave on Mount Meru, and they punish their bodies for centuries."
 },
 {
-"a": 188,
-"b": 195,
-"s": 75.67,
-"e": 77.77,
-"text": "When it ends he does not go home."
+"a": 183,
+"b": 188,
+"s": 71.56,
+"e": 73.46,
+"text": "They sit among fires in summer."
 },
 {
-"a": 196,
-"b": 215,
-"s": 78.5,
-"e": 84.73,
-"text": "He sits down on the bare ground, crosses his legs, and stands his great bow upright in front of him."
+"a": 189,
+"b": 194,
+"s": 73.94,
+"e": 75.72,
+"text": "They stand in water in winter."
 },
 {
-"a": 216,
-"b": 219,
-"s": 85.45,
-"e": 86.54,
-"text": "It is still strung."
+"a": 195,
+"b": 214,
+"s": 76.31,
+"e": 82.96,
+"text": "They stand on one foot for a hundred years, until Brahma himself comes down and asks them what they want."
 },
 {
-"a": 220,
-"b": 228,
-"s": 86.96,
-"e": 90.44,
-"text": "Still bent tight, with all that force inside it."
+"a": 215,
+"b": 221,
+"s": 83.6,
+"e": 85.64,
+"text": "We want never to die, they say."
 },
 {
-"a": 229,
-"b": 242,
-"s": 91.2,
-"e": 94.83,
-"text": "He rests his head on the tip of the bow, and he falls asleep."
+"a": 222,
+"b": 223,
+"s": 86.48,
+"e": 87.63,
+"text": "Brahma refuses."
 },
 {
-"a": 243,
-"b": 245,
-"s": 95.69,
-"e": 96.61,
-"text": "Remember that bow."
+"a": 224,
+"b": 226,
+"s": 88.2,
+"e": 89.15,
+"text": "Nobody gets that."
 },
 {
-"a": 246,
-"b": 254,
-"s": 97.6,
-"e": 101.09,
-"text": "Far away, the gods are preparing a great sacrifice."
+"a": 227,
+"b": 229,
+"s": 89.55,
+"e": 90.53,
+"text": "Choose something else."
 },
 {
-"a": 255,
-"b": 267,
-"s": 101.59,
-"e": 106.35,
-"text": "It needs Vishnu, the lord of sacrifices, and he is not at home."
+"a": 230,
+"b": 234,
+"s": 91.17,
+"e": 92.94,
+"text": "So they choose three cities."
 },
 {
-"a": 268,
-"b": 280,
-"s": 107.13,
-"e": 112.2,
-"text": "They search, and at last they find him, alone, sunk deep in sleep."
+"a": 235,
+"b": 240,
+"s": 93.21,
+"e": 95.03,
+"text": "One of gold, up in heaven."
 },
 {
-"a": 281,
-"b": 286,
-"s": 112.91,
-"e": 114.47,
-"text": "And now they have a problem."
+"a": 241,
+"b": 246,
+"s": 95.46,
+"e": 97.45,
+"text": "One of silver, in the sky."
 },
 {
-"a": 287,
-"b": 289,
-"s": 115.06,
-"e": 116.23,
-"text": "Who wakes Vishnu?"
+"a": 247,
+"b": 252,
+"s": 97.83,
+"e": 99.55,
+"text": "One of iron, on the earth."
 },
 {
-"a": 290,
-"b": 292,
-"s": 117.04,
-"e": 118.1,
-"text": "Shiva warns them."
+"a": 253,
+"b": 258,
+"s": 99.92,
+"e": 102.62,
+"text": "All of them moving, always apart."
 },
 {
-"a": 293,
-"b": 301,
-"s": 118.7,
-"e": 121.39,
-"text": "Break his sleep, and you will have his anger."
+"a": 259,
+"b": 281,
+"s": 103.22,
+"e": 112.08,
+"text": "Only once in a thousand years, at midday, with the moon in one certain star, would the three slide into a single line."
 },
 {
-"a": 302,
-"b": 316,
-"s": 122.13,
-"e": 128.13,
-"text": "So they stand there, the most powerful beings in creation, whispering around a sleeping god."
+"a": 282,
+"b": 294,
+"s": 112.68,
+"e": 117.34,
+"text": "And only then could they be destroyed, by one god, with one arrow."
 },
 {
-"a": 317,
+"a": 295,
+"b": 304,
+"s": 118.04,
+"e": 120.81,
+"text": "Now, which god would you choose to hold that arrow?"
+},
+{
+"a": 305,
+"b": 307,
+"s": 121.39,
+"e": 122.59,
+"text": "They choose Shiva."
+},
+{
+"a": 308,
+"b": 313,
+"s": 122.97,
+"e": 124.56,
+"text": "And the text tells us why."
+},
+{
+"a": 314,
 "b": 321,
-"s": 129.0,
-"e": 130.67,
-"text": "Then Brahma has an idea."
+"s": 124.99,
+"e": 127.04,
+"text": "He has no quarrel with us, they say."
 },
 {
 "a": 322,
-"b": 327,
-"s": 131.31,
-"e": 132.97,
-"text": "He does not call Vishnu's name."
+"b": 324,
+"s": 127.45,
+"e": 128.48,
+"text": "We worship him."
 },
 {
-"a": 328,
-"b": 332,
-"s": 133.43,
-"e": 135.41,
-"text": "He creates something very small."
+"a": 325,
+"b": 330,
+"s": 128.72,
+"e": 130.17,
+"text": "How could he ever burn us?"
 },
 {
-"a": 333,
-"b": 334,
-"s": 135.95,
-"e": 136.65,
-"text": "The vamri."
+"a": 331,
+"b": 337,
+"s": 130.76,
+"e": 132.3,
+"text": "Do you see what they have done?"
 },
 {
-"a": 335,
-"b": 336,
-"s": 137.2,
-"e": 138.17,
-"text": "White ants."
+"a": 338,
+"b": 352,
+"s": 132.76,
+"e": 137.96,
+"text": "They have built the perfect fortress, and the lock on its door is Shiva's friendship."
 },
 {
-"a": 337,
-"b": 350,
-"s": 139.03,
-"e": 142.18,
-"text": "Eat the end of the bow where it meets the ground, he tells them."
+"a": 353,
+"b": 362,
+"s": 138.67,
+"e": 142.75,
+"text": "Maya, the great builder of the demons, raises the cities."
 },
 {
-"a": 351,
-"b": 363,
-"s": 142.75,
-"e": 146.4,
-"text": "The string will slip, the bow will spring up, and he will wake."
+"a": 363,
+"b": 379,
+"s": 143.24,
+"e": 149.83,
+"text": "There are gardens and rivers and wishing trees, and everywhere you look, there are temples to Shiva."
 },
 {
-"a": 364,
-"b": 371,
-"s": 146.84,
-"e": 148.46,
-"text": "No one will have to take the blame."
+"a": 380,
+"b": 395,
+"s": 150.77,
+"e": 155.72,
+"text": "The sons of Taraka rule by the teachings of the god whose son killed their father."
 },
 {
-"a": 372,
-"b": 377,
-"s": 149.39,
-"e": 150.95,
-"text": "And here is the strange part."
+"a": 396,
+"b": 406,
+"s": 156.24,
+"e": 158.9,
+"text": "But they also drive the gods out of their own worlds."
 },
 {
-"a": 378,
-"b": 380,
-"s": 151.52,
-"e": 152.98,
-"text": "The ants refuse."
-},
-{
-"a": 381,
-"b": 392,
-"s": 153.62,
-"e": 157.42,
-"text": "To wake someone from deep sleep, they say, is a terrible sin."
-},
-{
-"a": 393,
-"b": 401,
-"s": 157.89,
-"e": 160.5,
-"text": "As terrible as parting a mother from her child."
-},
-{
-"a": 402,
-"b": 408,
-"s": 161.09,
-"e": 162.54,
-"text": "Why would we do it for nothing?"
-},
-{
-"a": 409,
+"a": 407,
 "b": 424,
-"s": 163.29,
-"e": 167.67,
-"text": "The smallest creatures in the story are the only ones to ask if this is wrong."
+"s": 159.32,
+"e": 165.06,
+"text": "And so the gods come to Shiva, beaten and desperate, and ask him to destroy the three cities."
 },
 {
 "a": 425,
-"b": 433,
-"s": 168.52,
-"e": 171.3,
-"text": "So Brahma does what the powerful have always done."
+"b": 427,
+"s": 165.52,
+"e": 166.61,
+"text": "Shiva says no."
 },
 {
-"a": 434,
-"b": 438,
-"s": 171.84,
-"e": 173.27,
-"text": "He offers them a share."
+"a": 428,
+"b": 434,
+"s": 167.4,
+"e": 169.63,
+"text": "They are my devotees, he tells them."
 },
 {
-"a": 439,
-"b": 448,
-"s": 173.99,
-"e": 177.62,
-"text": "Whatever butter spills outside the sacred fire will be yours."
+"a": 435,
+"b": 441,
+"s": 169.97,
+"e": 172.59,
+"text": "How can I knowingly betray my friends?"
 },
 {
-"a": 449,
+"a": 442,
 "b": 454,
-"s": 178.27,
-"e": 179.94,
-"text": "And the ants begin to eat."
+"s": 173.11,
+"e": 176.33,
+"text": "There is a way to make up for almost any sin, he says."
 },
 {
 "a": 455,
-"b": 458,
-"s": 180.83,
-"e": 181.51,
-"text": "Can you see it?"
+"b": 468,
+"s": 176.81,
+"e": 180.64,
+"text": "But for the one who turns on those who trusted him, there is none."
 },
 {
-"a": 459,
-"b": 465,
-"s": 182.1,
-"e": 184.42,
-"text": "A god asleep on a loaded weapon."
+"a": 469,
+"b": 473,
+"s": 181.52,
+"e": 182.78,
+"text": "Hold on to that sentence."
 },
 {
-"a": 466,
-"b": 470,
-"s": 185.02,
-"e": 186.73,
-"text": "The gods holding their breath."
+"a": 474,
+"b": 479,
+"s": 183.23,
+"e": 184.25,
+"text": "He is going to need it."
 },
 {
-"a": 471,
-"b": 480,
-"s": 186.97,
-"e": 190.27,
-"text": "And down in the dust, the tiny sound of chewing."
-},
-{
-"a": 481,
+"a": 480,
 "b": 484,
-"s": 190.83,
-"e": 192.13,
-"text": "The wood gives way."
+"s": 184.87,
+"e": 186.27,
+"text": "The gods go to Vishnu."
 },
 {
 "a": 485,
-"b": 494,
-"s": 192.69,
-"e": 195.64,
-"text": "Ten thousand years of war could not bring him down."
+"b": 489,
+"s": 186.77,
+"e": 188.81,
+"text": "And Vishnu tries force first."
 },
 {
-"a": 495,
-"b": 500,
-"s": 196.18,
-"e": 198.23,
-"text": "This takes less than a heartbeat."
+"a": 490,
+"b": 517,
+"s": 189.21,
+"e": 198.61,
+"text": "Out of a sacrificial fire he calls thousands of spirits, with tridents and clubs in their hands, and he sends them to break the cities and burn them."
 },
 {
-"a": 501,
-"b": 526,
-"s": 198.82,
-"e": 208.01,
-"text": "The string tears loose, the bow leaps up with a sound that splits the sky, and Vishnu's head, still wearing its crown, vanishes into the dark."
-},
-{
-"a": 527,
+"a": 518,
 "b": 529,
-"s": 208.6,
-"e": 209.9,
-"text": "The mountains tremble."
+"s": 199.13,
+"e": 203.03,
+"text": "They enter the cities, and they burn like moths in a flame."
 },
 {
 "a": 530,
-"b": 535,
-"s": 210.27,
-"e": 212.52,
-"text": "Burning stones fall from the heavens."
+"b": 532,
+"s": 203.7,
+"e": 205.11,
+"text": "So Vishnu understands."
 },
 {
-"a": 536,
-"b": 551,
-"s": 213.01,
-"e": 218.0,
-"text": "And when the light comes back, Brahma and Shiva look at the body, and they weep."
+"a": 533,
+"b": 538,
+"s": 205.62,
+"e": 207.48,
+"text": "No weapon will ever work here."
 },
 {
-"a": 552,
-"b": 554,
-"s": 218.58,
-"e": 219.47,
-"text": "Who did this?"
+"a": 539,
+"b": 550,
+"s": 207.85,
+"e": 211.44,
+"text": "As long as these people pray to Shiva, nothing can touch them."
 },
 {
-"a": 555,
-"b": 558,
-"s": 220.01,
-"e": 221.12,
-"text": "No demon was here."
+"a": 551,
+"b": 555,
+"s": 211.87,
+"e": 213.1,
+"text": "Then what if they stopped?"
 },
 {
-"a": 559,
-"b": 560,
-"s": 221.58,
-"e": 222.23,
-"text": "No enemy."
+"a": 556,
+"b": 562,
+"s": 213.71,
+"e": 216.37,
+"text": "Out of himself, Vishnu makes a man."
 },
 {
-"a": 561,
-"b": 571,
-"s": 222.8,
-"e": 226.36,
-"text": "And slowly the gods arrive at the worst answer there is."
+"a": 563,
+"b": 569,
+"s": 217.0,
+"e": 219.38,
+"text": "A gentle teacher with a soft voice."
 },
 {
-"a": 572,
-"b": 573,
-"s": 227.06,
-"e": 227.58,
-"text": "We did."
+"a": 570,
+"b": 586,
+"s": 219.93,
+"e": 225.03,
+"text": "He gives him a new scripture, written to deceive, and he sends him to the three cities."
 },
 {
-"a": 574,
-"b": 581,
-"s": 228.21,
-"e": 231.05,
-"text": "We wanted our sacrifice, and we did this."
+"a": 587,
+"b": 590,
+"s": 225.59,
+"e": 227.13,
+"text": "At first, it fails."
 },
 {
-"a": 582,
-"b": 593,
-"s": 231.65,
-"e": 235.9,
-"text": "Their teacher, Brihaspati, tells them that tears will not mend a body."
+"a": 591,
+"b": 597,
+"s": 227.59,
+"e": 229.43,
+"text": "The people are too devoted to listen."
 },
 {
-"a": 594,
-"b": 611,
-"s": 236.37,
-"e": 241.75,
-"text": "And Brahma, who once lost a head of his own, turns to the only power left to ask."
+"a": 598,
+"b": 605,
+"s": 229.98,
+"e": 233.23,
+"text": "So Vishnu sends someone the whole world trusts."
 },
 {
-"a": 612,
-"b": 613,
-"s": 242.3,
-"e": 242.94,
-"text": "The Goddess."
+"a": 606,
+"b": 619,
+"s": 233.62,
+"e": 240.5,
+"text": "Narada, the wandering sage, walks in, bows to the stranger, and becomes his student."
 },
 {
-"a": 614,
-"b": 618,
-"s": 243.49,
-"e": 245.99,
-"text": "Mahamaya, the mother of everything."
-},
-{
-"a": 619,
-"b": 628,
-"s": 247.08,
-"e": 250.71,
-"text": "The Vedas themselves take form, and they sing to her."
-},
-{
-"a": 629,
+"a": 620,
 "b": 636,
-"s": 251.42,
-"e": 253.74,
-"text": "And then they ask what everyone is thinking."
+"s": 240.7,
+"e": 245.32,
+"text": "Then he goes to the king and says, I have never met a teacher like this one."
 },
 {
 "a": 637,
-"b": 638,
-"s": 254.41,
-"e": 255.62,
-"text": "Mother, why?"
-},
-{
-"a": 639,
 "b": 641,
-"s": 256.09,
-"e": 256.87,
-"text": "Was he proud?"
+"s": 245.86,
+"e": 247.18,
+"text": "And the king believes him."
 },
 {
 "a": 642,
-"b": 646,
-"s": 257.38,
-"e": 258.61,
-"text": "Were you angry with us?"
+"b": 644,
+"s": 247.49,
+"e": 248.28,
+"text": "Why wouldn't he?"
 },
 {
-"a": 647,
-"b": 650,
-"s": 259.13,
-"e": 260.29,
-"text": "Did Lakshmi do this?"
+"a": 645,
+"b": 647,
+"s": 248.64,
+"e": 249.56,
+"text": "It is Narada."
 },
 {
-"a": 651,
-"b": 658,
-"s": 261.04,
-"e": 263.08,
-"text": "A voice comes out of the empty sky."
+"a": 648,
+"b": 655,
+"s": 250.2,
+"e": 253.0,
+"text": "The king is initiated, and then his brothers."
 },
 {
-"a": 659,
-"b": 664,
-"s": 263.81,
-"e": 265.72,
-"text": "Do not be afraid, it says."
+"a": 656,
+"b": 662,
+"s": 253.39,
+"e": 256.31,
+"text": "Then house by house, the cities follow."
 },
 {
-"a": 665,
-"b": 672,
-"s": 266.27,
-"e": 269.01,
-"text": "Nothing in this world happens without a cause."
-},
-{
-"a": 673,
-"b": 677,
-"s": 269.92,
-"e": 271.43,
-"text": "And then comes the secret."
-},
-{
-"a": 678,
+"a": 663,
 "b": 683,
-"s": 272.15,
-"e": 274.15,
-"text": "It was never only the ants."
+"s": 257.11,
+"e": 263.73,
+"text": "The teacher tells them that heaven and hell are only here, in this life, and that the old rites are empty."
 },
 {
 "a": 684,
-"b": 692,
-"s": 274.95,
-"e": 278.73,
-"text": "One day, before the bow, Vishnu was with Lakshmi."
+"b": 687,
+"s": 264.43,
+"e": 265.56,
+"text": "The fires go out."
 },
 {
-"a": 693,
-"b": 701,
-"s": 279.42,
-"e": 282.58,
-"text": "He looked at her beautiful face, and he laughed."
+"a": 688,
+"b": 691,
+"s": 266.01,
+"e": 267.65,
+"text": "The temples fall silent."
 },
 {
-"a": 702,
-"b": 704,
-"s": 283.52,
-"e": 284.09,
-"text": "That is all."
+"a": 692,
+"b": 706,
+"s": 268.28,
+"e": 273.57,
+"text": "And one day, in three cities full of his temples, nobody is praying to Shiva."
 },
 {
-"a": 705,
-"b": 708,
-"s": 284.68,
-"e": 285.7,
-"text": "He never said why."
+"a": 707,
+"b": 715,
+"s": 274.53,
+"e": 276.75,
+"text": "The gods hurry back to him with the news."
 },
 {
-"a": 709,
-"b": 714,
-"s": 286.21,
-"e": 287.84,
-"text": "The text does not say why."
+"a": 716,
+"b": 718,
+"s": 277.32,
+"e": 278.36,
+"text": "Look, they say."
 },
 {
-"a": 715,
+"a": 719,
+"b": 722,
+"s": 278.92,
+"e": 279.85,
+"text": "They have left you."
+},
+{
+"a": 723,
 "b": 727,
-"s": 288.81,
-"e": 294.04,
-"text": "But Lakshmi sees that laugh, and a small cold thought opens inside her."
+"s": 280.12,
+"e": 281.22,
+"text": "Now you can kill them."
 },
 {
 "a": 728,
 "b": 731,
-"s": 294.95,
-"e": 295.9,
-"text": "What did he see?"
+"s": 281.9,
+"e": 283.51,
+"text": "But Shiva already knows."
 },
 {
 "a": 732,
-"b": 738,
-"s": 296.49,
-"e": 298.37,
-"text": "Is there something ugly in my face?"
+"b": 740,
+"s": 284.39,
+"e": 286.81,
+"text": "I have understood what you did, he tells them."
 },
 {
-"a": 739,
-"b": 744,
-"s": 299.03,
-"e": 301.39,
-"text": "After all this time, why now?"
+"a": 741,
+"b": 745,
+"s": 287.22,
+"e": 288.98,
+"text": "I know about Vishnu's magic."
 },
 {
-"a": 745,
+"a": 746,
 "b": 749,
-"s": 302.14,
-"e": 303.22,
-"text": "And then a worse one."
+"s": 289.25,
+"e": 290.55,
+"text": "I know about Narada."
 },
 {
 "a": 750,
-"b": 753,
-"s": 304.08,
-"e": 305.23,
-"text": "Is there someone else?"
+"b": 762,
+"s": 291.08,
+"e": 295.34,
+"text": "Those demons were my firm devotees, and they were tricked into leaving me."
 },
 {
-"a": 754,
-"b": 761,
-"s": 306.21,
-"e": 309.01,
-"text": "Nobody answers her, because she does not ask."
+"a": 763,
+"b": 769,
+"s": 296.34,
+"e": 298.09,
+"text": "Then he steps back a second time."
 },
 {
-"a": 762,
-"b": 772,
-"s": 309.65,
-"e": 313.92,
-"text": "The hurt turns into anger, and the anger turns into darkness."
+"a": 770,
+"b": 775,
+"s": 298.85,
+"e": 300.99,
+"text": "Let Vishnu kill them, he says."
 },
 {
-"a": 773,
+"a": 776,
 "b": 778,
-"s": 314.51,
-"e": 316.76,
-"text": "And very quietly, she says it."
+"s": 301.32,
+"e": 302.3,
+"text": "Or anyone else."
 },
 {
 "a": 779,
 "b": 783,
-"s": 317.6,
-"e": 319.05,
-"text": "Let your head fall off."
+"s": 302.86,
+"e": 304.34,
+"text": "The gods have no answer."
 },
 {
 "a": 784,
 "b": 789,
-"s": 320.03,
-"e": 321.42,
-"text": "She did not want him dead."
+"s": 305.15,
+"e": 307.24,
+"text": "It is Brahma who finally speaks."
 },
 {
 "a": 790,
-"b": 798,
-"s": 321.91,
-"e": 324.51,
-"text": "The text says she never stopped to weigh it."
+"b": 797,
+"s": 308.07,
+"e": 311.45,
+"text": "You are the king of everything, he says."
 },
 {
-"a": 799,
+"a": 798,
+"b": 804,
+"s": 311.82,
+"e": 314.1,
+"text": "Protecting the world is a king's duty."
+},
+{
+"a": 805,
 "b": 812,
-"s": 325.2,
-"e": 329.07,
-"text": "But she was a goddess, and the words were already loose in the world."
+"s": 314.38,
+"e": 316.13,
+"text": "There is no sin in this for you."
 },
 {
 "a": 813,
-"b": 822,
-"s": 329.68,
-"e": 332.63,
-"text": "From that day, they were only waiting for a bow."
+"b": 817,
+"s": 316.82,
+"e": 318.12,
+"text": "And what does Shiva answer?"
 },
 {
-"a": 823,
+"a": 818,
+"b": 824,
+"s": 318.83,
+"e": 320.89,
+"text": "He says that he has no chariot."
+},
+{
+"a": 825,
 "b": 830,
-"s": 333.64,
-"e": 335.28,
-"text": "That should be the end of the answer."
+"s": 321.62,
+"e": 323.57,
+"text": "It almost sounds like an excuse."
 },
 {
 "a": 831,
 "b": 836,
-"s": 335.84,
-"e": 337.48,
-"text": "But the voice is not finished."
+"s": 324.01,
+"e": 325.53,
+"text": "But the gods leap at it."
 },
 {
 "a": 837,
-"b": 843,
-"s": 338.38,
-"e": 340.56,
-"text": "There is a second cause, it says."
+"b": 844,
+"s": 326.08,
+"e": 328.3,
+"text": "They build him one out of the universe."
 },
 {
-"a": 844,
-"b": 848,
-"s": 341.09,
-"e": 343.15,
-"text": "And his name is Hayagriva."
-},
-{
-"a": 849,
+"a": 845,
 "b": 852,
-"s": 343.79,
-"e": 344.67,
-"text": "He was a demon."
+"s": 328.69,
+"e": 332.03,
+"text": "Mountains and seasons, the sun and the moon."
 },
 {
 "a": 853,
-"b": 874,
-"s": 345.22,
-"e": 352.79,
-"text": "For a thousand years he sat on the bank of the Sarasvati river, eating nothing, repeating a single syllable of the Goddess."
+"b": 857,
+"s": 333.03,
+"e": 334.77,
+"text": "The Vedas are its horses."
 },
 {
-"a": 875,
-"b": 888,
-"s": 353.41,
-"e": 357.39,
-"text": "And she came to him, riding on a lion, and offered him a gift."
+"a": 858,
+"b": 861,
+"s": 335.12,
+"e": 336.87,
+"text": "Brahma takes the reins."
 },
 {
-"a": 889,
-"b": 893,
-"s": 358.24,
-"e": 360.22,
-"text": "Make me immortal, he said."
+"a": 862,
+"b": 870,
+"s": 337.36,
+"e": 340.74,
+"text": "And Vishnu, who made the lie, becomes the arrow."
 },
 {
-"a": 894,
-"b": 895,
-"s": 360.93,
-"e": 361.79,
-"text": "She refused."
+"a": 871,
+"b": 889,
+"s": 341.33,
+"e": 348.0,
+"text": "When Shiva steps on board, the horses fall to the ground and the whole earth shakes under his weight."
 },
 {
-"a": 896,
-"b": 900,
-"s": 362.44,
-"e": 364.5,
-"text": "Whatever is born must die."
+"a": 890,
+"b": 903,
+"s": 348.4,
+"e": 352.64,
+"text": "He rides out, he sets the arrow on the string, and then he waits."
 },
 {
-"a": 901,
-"b": 910,
-"s": 365.4,
-"e": 368.32,
-"text": "So he thought about it, the way demons always do."
+"a": 904,
+"b": 920,
+"s": 353.42,
+"e": 359.17,
+"text": "For longer than anyone can count he stands there without moving, his eyes on the three cities."
 },
 {
-"a": 911,
-"b": 932,
-"s": 369.25,
-"e": 375.27,
-"text": "If I must die, he said, then let it be only at the hands of someone with the head of a horse."
+"a": 921,
+"b": 921,
+"s": 359.55,
+"e": 360.09,
+"text": "Gold."
 },
 {
-"a": 933,
-"b": 937,
-"s": 376.15,
-"e": 377.33,
-"text": "It was a clever wish."
+"a": 922,
+"b": 922,
+"s": 360.68,
+"e": 361.38,
+"text": "Silver."
 },
 {
-"a": 938,
+"a": 923,
+"b": 923,
+"s": 361.85,
+"e": 362.34,
+"text": "Iron."
+},
+{
+"a": 924,
+"b": 931,
+"s": 362.99,
+"e": 365.89,
+"text": "Slowly, they begin to turn toward each other."
+},
+{
+"a": 932,
+"b": 936,
+"s": 366.38,
+"e": 368.11,
+"text": "The moon enters its star."
+},
+{
+"a": 937,
 "b": 945,
-"s": 377.84,
-"e": 379.83,
-"text": "Where would such a being ever come from?"
+"s": 368.4,
+"e": 370.84,
+"text": "The sun climbs to the top of the sky."
 },
 {
 "a": 946,
-"b": 948,
-"s": 380.65,
-"e": 381.57,
-"text": "The Goddess agreed."
+"b": 958,
+"s": 371.39,
+"e": 376.2,
+"text": "And for one moment in a thousand years, the three cities become one."
 },
 {
-"a": 949,
-"b": 956,
-"s": 382.08,
-"e": 384.55,
-"text": "And from that day nothing could stop him."
+"a": 959,
+"b": 962,
+"s": 377.04,
+"e": 378.95,
+"text": "Now, the gods shout."
 },
 {
-"a": 957,
-"b": 967,
-"s": 385.11,
-"e": 388.84,
-"text": "Gods and sages suffered, and no one alive could end it."
+"a": 963,
+"b": 966,
+"s": 379.38,
+"e": 380.81,
+"text": "Now, before they part!"
 },
 {
-"a": 968,
+"a": 967,
+"b": 969,
+"s": 381.32,
+"e": 382.2,
+"text": "He lets go."
+},
+{
+"a": 970,
 "b": 974,
-"s": 389.88,
-"e": 391.76,
-"text": "Now look again at that headless body."
+"s": 382.77,
+"e": 384.49,
+"text": "The sky turns to gold."
 },
 {
 "a": 975,
-"b": 980,
-"s": 392.36,
-"e": 394.04,
-"text": "A laugh that hurt a wife."
+"b": 995,
+"s": 384.78,
+"e": 392.78,
+"text": "And while the gods are cheering, his own servant Nandi looks at Shiva's face, and sees that something is terribly wrong."
 },
 {
-"a": 981,
-"b": 985,
-"s": 394.49,
-"e": 396.09,
-"text": "A curse she never meant."
+"a": 996,
+"b": 1000,
+"s": 393.59,
+"e": 395.04,
+"text": "What is it, he asks."
 },
 {
-"a": 986,
-"b": 994,
-"s": 396.63,
-"e": 399.96,
-"text": "A bow left strung, and ants with a price."
+"a": 1001,
+"b": 1010,
+"s": 395.8,
+"e": 399.01,
+"text": "This is where the Matsya Purana gives us those words."
 },
 {
-"a": 995,
-"b": 1002,
-"s": 400.65,
-"e": 402.88,
-"text": "Every one of them looked like a disaster."
+"a": 1011,
+"b": 1013,
+"s": 399.25,
+"e": 400.35,
+"text": "Shame on me."
 },
 {
-"a": 1003,
-"b": 1015,
-"s": 403.38,
-"e": 407.2,
-"text": "And together they had made the one thing the world did not have."
+"a": 1014,
+"b": 1019,
+"s": 400.94,
+"e": 402.49,
+"text": "And then he tells Nandi why."
 },
 {
-"a": 1016,
-"b": 1030,
-"s": 407.78,
-"e": 413.37,
-"text": "An empty place, on the shoulders of Vishnu, exactly where a horse's head could go."
+"a": 1020,
+"b": 1023,
+"s": 403.25,
+"e": 404.37,
+"text": "Maya is in there."
 },
 {
-"a": 1031,
-"b": 1039,
-"s": 414.39,
-"e": 417.34,
-"text": "The gods run to Vishvakarma, the builder of heaven."
+"a": 1024,
+"b": 1025,
+"s": 404.85,
+"e": 405.59,
+"text": "The builder."
 },
 {
-"a": 1040,
-"b": 1057,
-"s": 417.9,
-"e": 422.57,
-"text": "He takes his axe, cuts the head from a horse, and sets it on the body of Vishnu."
+"a": 1026,
+"b": 1037,
+"s": 406.02,
+"e": 409.35,
+"text": "He is devoted to me, and today he is going to die."
 },
 {
-"a": 1058,
-"b": 1066,
-"s": 423.19,
-"e": 425.76,
-"text": "And by the grace of the Goddess, it lives."
+"a": 1038,
+"b": 1042,
+"s": 410.37,
+"e": 412.04,
+"text": "The arrow is already flying."
 },
 {
-"a": 1067,
-"b": 1069,
-"s": 426.33,
-"e": 427.38,
-"text": "The eyes open."
+"a": 1043,
+"b": 1045,
+"s": 412.27,
+"e": 413.51,
+"text": "So Nandi runs."
 },
 {
-"a": 1070,
-"b": 1074,
-"s": 427.87,
-"e": 430.25,
-"text": "Hayagriva, the god, stands up."
+"a": 1046,
+"b": 1062,
+"s": 413.86,
+"e": 418.81,
+"text": "He runs like the wind, like a thought, and he reaches the city before the arrow does."
 },
 {
-"a": 1075,
-"b": 1090,
-"s": 431.02,
-"e": 436.14,
-"text": "A few days later he meets Hayagriva, the demon, the one who could never be killed."
+"a": 1063,
+"b": 1072,
+"s": 419.17,
+"e": 422.52,
+"text": "He finds Maya and tells him, the end is here."
 },
 {
-"a": 1091,
-"b": 1094,
-"s": 436.71,
-"e": 437.62,
-"text": "And he kills him."
+"a": 1073,
+"b": 1077,
+"s": 422.89,
+"e": 424.73,
+"text": "Take your house, and go."
 },
 {
-"a": 1095,
-"b": 1105,
-"s": 438.35,
-"e": 441.41,
-"text": "But one question is still lying out there in the dark."
+"a": 1078,
+"b": 1080,
+"s": 425.33,
+"e": 426.39,
+"text": "And Maya goes."
 },
 {
-"a": 1106,
-"b": 1111,
-"s": 441.65,
-"e": 443.49,
-"text": "What happened to Vishnu's own head?"
+"a": 1081,
+"b": 1085,
+"s": 426.78,
+"e": 428.39,
+"text": "Then the arrow comes down."
 },
 {
-"a": 1112,
-"b": 1130,
-"s": 444.17,
-"e": 450.31,
-"text": "In this telling, it falls into the salt ocean, and the chapter never says that anyone brought it back."
+"a": 1086,
+"b": 1098,
+"s": 428.99,
+"e": 433.95,
+"text": "Three cities burn, the text says, like a cup folded from a leaf."
 },
 {
-"a": 1131,
-"b": 1141,
-"s": 450.97,
-"e": 454.46,
-"text": "But there is a far older version, in the Shatapatha Brahmana."
+"a": 1099,
+"b": 1110,
+"s": 434.62,
+"e": 438.38,
+"text": "A mother lifts up her little boy and begs the fire itself."
 },
 {
-"a": 1142,
-"b": 1145,
-"s": 455.0,
-"e": 455.93,
-"text": "The bow is there."
+"a": 1111,
+"b": 1115,
+"s": 438.99,
+"e": 440.26,
+"text": "He is only a child."
 },
 {
-"a": 1146,
-"b": 1149,
-"s": 456.29,
-"e": 457.25,
-"text": "The ants are there."
+"a": 1116,
+"b": 1123,
+"s": 440.87,
+"e": 442.53,
+"text": "It took me so much to have him."
 },
 {
-"a": 1150,
-"b": 1163,
-"s": 457.83,
-"e": 462.84,
-"text": "There is no curse and no laugh, only Vishnu's own pride in his glory."
+"a": 1124,
+"b": 1128,
+"s": 443.22,
+"e": 444.62,
+"text": "The fire does not stop."
 },
 {
-"a": 1164,
-"b": 1172,
-"s": 463.49,
-"e": 466.21,
-"text": "The string is cut, and the head flies free."
+"a": 1129,
+"b": 1144,
+"s": 445.17,
+"e": 450.32,
+"text": "And in the Shiva Purana, in the middle of those flames, the eldest brother looks up."
 },
 {
-"a": 1173,
-"b": 1180,
-"s": 466.73,
-"e": 469.34,
-"text": "And that text says exactly where it went."
+"a": 1145,
+"b": 1156,
+"s": 450.91,
+"e": 454.79,
+"text": "Tarakaksha has every reason to curse the god who is burning him."
 },
 {
-"a": 1181,
-"b": 1187,
-"s": 469.85,
-"e": 472.02,
-"text": "It fell, and it became the sun."
+"a": 1157,
+"b": 1159,
+"s": 455.42,
+"e": 456.94,
+"text": "Instead he prays."
 },
 {
-"a": 1188,
-"b": 1193,
-"s": 473.0,
-"e": 474.54,
-"text": "So go back to that laugh."
+"a": 1160,
+"b": 1175,
+"s": 457.35,
+"e": 463.15,
+"text": "Wherever I am born again, he says, in every life, let my mind stay with you."
 },
 {
-"a": 1194,
-"b": 1209,
-"s": 475.05,
-"e": 480.9,
-"text": "One careless second between two who loved each other, and a question nobody asked out loud."
+"a": 1176,
+"b": 1189,
+"s": 463.75,
+"e": 467.38,
+"text": "The trick had worked on him, but it did not last to the end."
 },
 {
-"a": 1210,
-"b": 1214,
-"s": 481.52,
-"e": 482.95,
-"text": "It cost Vishnu his head."
+"a": 1190,
+"b": 1210,
+"s": 467.69,
+"e": 475.26,
+"text": "And everyone in those cities who had worshipped Shiva, the Purana says, was taken into the realm of Shiva's own followers."
 },
 {
-"a": 1215,
-"b": 1220,
-"s": 483.51,
-"e": 485.35,
-"text": "It cost a demon his life."
+"a": 1211,
+"b": 1217,
+"s": 475.75,
+"e": 477.68,
+"text": "So the gods got their heaven back."
 },
 {
-"a": 1221,
-"b": 1234,
-"s": 485.93,
-"e": 490.09,
-"text": "And if the oldest story is right, you have seen the face he lost."
+"a": 1218,
+"b": 1224,
+"s": 478.23,
+"e": 480.53,
+"text": "The burning cities dropped into the sea."
 },
 {
-"a": 1235,
-"b": 1238,
-"s": 490.64,
-"e": 492.2,
-"text": "It rises every morning."
+"a": 1225,
+"b": 1242,
+"s": 481.21,
+"e": 486.88,
+"text": "And Shiva got a name that people still sing in his temples, the ender of the three cities."
+},
+{
+"a": 1243,
+"b": 1252,
+"s": 487.45,
+"e": 489.67,
+"text": "But remember what he told them on the first day."
+},
+{
+"a": 1253,
+"b": 1270,
+"s": 490.11,
+"e": 494.88,
+"text": "For the one who turns on those who trusted him, there is no way to make it right."
+},
+{
+"a": 1271,
+"b": 1280,
+"s": 495.36,
+"e": 497.62,
+"text": "He knew that before he ever picked up the bow."
+},
+{
+"a": 1281,
+"b": 1290,
+"s": 498.29,
+"e": 501.33,
+"text": "And out of three cities, he got one house out."
 }
 ]

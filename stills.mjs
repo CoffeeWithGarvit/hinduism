@@ -11,7 +11,7 @@ fs.mkdirSync('out/stills', {recursive: true});
 const N = 3, files = Array(ts.length);
 await Promise.all(Array.from({length: N}, async (_, k) => {
   const br = await openBrowser('chrome', {browserExecutable: B});
-  const comp = await selectComposition({serveUrl, id: 'Vishnu', browserExecutable: B, puppeteerInstance: br});
+  const comp = await selectComposition({serveUrl, id: 'Tripura', browserExecutable: B, puppeteerInstance: br});
   for (let i = k; i < ts.length; i += N) {
     const frame = Math.min(comp.durationInFrames - 1, Math.round(parseFloat(ts[i]) * 30));
     const file = path.resolve(`out/stills/${name}_${frame}.jpg`);

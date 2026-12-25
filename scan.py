@@ -10,7 +10,7 @@ def rd(p):
 import re
 from concurrent.futures import ThreadPoolExecutor
 with ThreadPoolExecutor(3) as ex: parts = list(ex.map(rd, files))
-base = int(re.search(r'c(\d+)', files[0].split('/')[-1]).group(1)); T, N = 14841, 16
+base = int(re.search(r'c(\d+)', files[0].split('/')[-1]).group(1)); T, N = 15115, 16
 off = base * T // N
 v = np.concatenate(parts); g = v.mean(3)
 mean = g.mean((1, 2)); d1 = np.abs(np.diff(g, axis=0)).mean((1, 2)); d2 = np.abs(g[2:] - g[:-2]).mean((1, 2))

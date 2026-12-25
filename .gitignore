@@ -5,3 +5,4 @@ public/*.wav
 out/
 .bundle-path
 node_modules/
+__pycache__/
