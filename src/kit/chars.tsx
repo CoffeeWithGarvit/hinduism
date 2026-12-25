@@ -134,7 +134,7 @@ export const Figure: React.FC<FigProps> = (p) => {
   );
   return (
     <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s * br})`} opacity={o}>
-      {halo > 0 && <Halo x={0} y={hY} r={110} k={halo} f={f} col={haloCol} />}
+      {halo > 0 && <g transform={`rotate(${bend} 0 ${hipY})`}><Halo x={0} y={hY} r={110} k={halo} f={f} col={haloCol} /></g>}
       <g filter={`url(#p${d})`}>
         {!noLegs && legs}
         {upper}

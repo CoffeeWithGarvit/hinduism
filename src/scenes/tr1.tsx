@@ -340,7 +340,7 @@ const C7 = sc(33, null, (f, s0, s1) => {
   const de = c(33, 'destroyed'), g = c(33, 'god'), a = c(33, 'arrow');
   return {
     m: 'blood', cam: [[s0, {z: 1.05, y: 480}], [s1 + 10, {z: 1.15, y: 500}]], sh: [[de, 10], [a, 14]], pc: '#ff8a4a', L: [{x: 960, y: 460, r: 720, c: '#ff8a3a', k: 0.8}],
-    el: <><Trio f={f} al={1} cx={1430} cy={560} R={0.76} s={0.4} burn={0.35 * pulse(f, de, 6, 40)} /><Gnd y={920} col="#451818" /><g opacity={ramp(f, g - 14, g)}><Archer x={420} y={925} s={0.95} f={f} draw={ramp(f, g, a + 6)} aim={6} vish={0} halo={0.2} hold={f > a - 6} /></g>
+    el: <><Trio f={f} al={1} cx={mix(960, 1430, ramp(f, g - 30, g))} cy={560} R={0.76} s={0.4} burn={0.35 * pulse(f, de, 6, 40)} /><Gnd y={920} col="#451818" /><g opacity={ramp(f, g - 14, g)}><Archer x={420} y={925} s={0.95} f={f} draw={ramp(f, g, a + 6)} aim={6} vish={0} halo={0.2} hold={f > a - 6} /></g>
       <path d={line([[840, 470], [1840, 400]])} stroke="#ffd36b" strokeWidth={5} strokeDasharray="18 18" strokeDashoffset={-f * 3} opacity={ramp(f, a, a + 10)} /><Ring x={1430} y={440} r={600} k={lin(f, a, a + 26)} col="#ffb060" w={18} /></>,
   };
 });

@@ -118,9 +118,10 @@ export const Archer: React.FC<{x: number; y: number; s?: number; f: number; draw
   const lim = (sg: number) => bez([hx, Y], [hx + 34, Y - sg * Hh * 0.35], [hx - B * 0.35, Y - sg * Hh * 0.72], [hx - B, Y - sg * Hh], 18);
   return (
     <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`} opacity={o}>
-      <Shiva x={0} y={0} f={f} aR={[90, 0]} aL={aL} bend={-aim} tilt={aim * 0.5} halo={halo} noLegs={noLegs} />
+      {halo > 0 && <g transform={`rotate(${-aim} 0 -300)`}><Halo x={0} y={-535} r={110} k={halo} f={f} /></g>}
+      <g transform={`rotate(${-aim} 0 -300)`}><path d={line([tipU, [(d > 0.02 ? nx : hx - B) + wb, Y], tipD])} fill="none" stroke="#fff2d0" strokeWidth={5} strokeLinejoin="round" /></g>
+      <Shiva x={0} y={0} f={f} aR={[90, 0]} aL={aL} bend={-aim} tilt={aim * 0.5} halo={0} noLegs={noLegs} />
       <g transform={`rotate(${-aim} 0 -300)`}>
-        <path d={line([tipU, [(d > 0.02 ? nx : hx - B) + wb, Y], tipD])} fill="none" stroke="#fff2d0" strokeWidth={5} strokeLinejoin="round" />
         <g filter="url(#p1)">
           <path d={ribbon(lim(1), 30, 12)} fill="#a8762a" /><path d={ribbon(lim(-1), 30, 12)} fill="#a8762a" />
           <path d={ribbon(lim(1).slice(2, 16), 8, 5)} fill="#ffd97a" /><path d={ribbon(lim(-1).slice(2, 16), 8, 5)} fill="#ffd97a" />
