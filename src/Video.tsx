@@ -20,7 +20,7 @@ const WINS: Win[] = SCENES.map((sc, i) => {
 });
 
 // ---------- captions
-const KEY = new Set(['shiva', 'arrow', 'cities', 'shame', 'maya', 'nandi', 'vishnu', 'narada', 'brahma', 'skanda', 'taraka', 'tarakaksha', 'tripurantaka', 'gold', 'silver', 'iron', 'chariot', 'teacher', 'devotees']);
+const KEY = new Set(['ravana', 'dashagriva', 'shiva', 'kailash', 'nandi', 'parvati', 'kubera', 'brahma', 'lanka', 'hanuman', 'monkey', 'monkeys', 'mountain', 'toe', 'sword', 'chariot', 'curse', 'cursed', 'straw', 'scream', 'tandava']);
 const norm = (w: string) => w.toLowerCase().replace(/[^a-z']/g, '').replace(/'s$/, '');
 type Chunk = {ids: number[]; s: number; e: number};
 const CHUNKS: Chunk[] = (() => {
@@ -107,7 +107,7 @@ const Embers: React.FC<{f: number}> = ({f}) => (
   </svg>
 );
 
-export const Video: React.FC = () => {
+export const Video: React.FC<{captions?: boolean}> = ({captions = true}) => {
   const {fps} = useVideoConfig();
   const f = (useCurrentFrame() * 30) / fps; // scenes are written in 30 fps time
   const live = WINS.filter((w) => f >= w.start - XF / 2 && f < w.end + XF / 2);
@@ -127,7 +127,7 @@ export const Video: React.FC = () => {
       <Img src={staticFile('paper.png')} style={{position: 'absolute', inset: 0, width: 1920, height: 1080, mixBlendMode: 'multiply', opacity: 0.9}} />
       <Img src={staticFile('vignette.png')} style={{position: 'absolute', inset: 0, width: 1920, height: 1080, mixBlendMode: 'multiply'}} />
       <AbsoluteFill style={{backgroundColor: '#000', opacity: ramp(f, TOTAL_FRAMES - 22, TOTAL_FRAMES - 2)}} />
-      <Captions f={f} />
+      {captions && <Captions f={f} />}
       <Audio src={staticFile('mix.flac')} />
     </AbsoluteFill>
   );

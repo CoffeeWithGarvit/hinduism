@@ -1,5 +1,5 @@
 name: render-4k60
-# Full Tripura video at 3840x2160, 60 fps. 40 parallel chunks, then one join job.
+# Full Ravana video at 3840x2160, 60 fps. 40 parallel chunks, then one join job.
 # Audio is the finished levelled mix in public/mix.flac (made by tools/level_mix.py), so the join only muxes.
 on:
   workflow_dispatch:
@@ -10,14 +10,14 @@ on:
 permissions:
   contents: write
 env:
-  REL: tripura-4k60
+  REL: ravana-4k60
 jobs:
   prep:
     runs-on: ubuntu-latest
     steps:
       - name: make sure the release exists
         env: {GH_TOKEN: '${{ github.token }}'}
-        run: gh release view $REL -R ${{ github.repository }} || gh release create $REL --prerelease --target ${{ github.sha }} -t "Tripura 4K 60fps" -n "full video, 4K 60fps" -R ${{ github.repository }}
+        run: gh release view $REL -R ${{ github.repository }} || gh release create $REL --prerelease --target ${{ github.sha }} -t "Ravana 4K 60fps" -n "full video, 4K 60fps" -R ${{ github.repository }}
   chunk:
     needs: prep
     runs-on: ubuntu-latest
@@ -33,19 +33,19 @@ jobs:
       - run: npm ci
       - name: render chunk
         run: |
-          TOTAL=$(npx remotion compositions src/index.ts 2>/dev/null | awk '$1=="Tripura60"{print $4}')
+          TOTAL=$(npx remotion compositions src/index.ts 2>/dev/null | awk '$1=="Ravana60"{print $4}')
           echo "total frames: $TOTAL"
           N=40; I=${{ matrix.i }}
           A=$(( I * TOTAL / N )); B=$(( (I + 1) * TOTAL / N - 1 ))
-          npx remotion render src/index.ts Tripura60 tr_chunk_$(printf %02d $I).mp4 --scale=2 --frames=$A-$B --muted --crf=18 --concurrency=1
+          npx remotion render src/index.ts Ravana60 rv_chunk_$(printf %02d $I).mp4 --scale=2 --frames=$A-$B --muted --crf=18 --concurrency=1
       - name: check the chunk has no broken frames
         run: |
           sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg
-          ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames,width,height,r_frame_rate -of csv=p=0 tr_chunk_*.mp4
+          ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames,width,height,r_frame_rate -of csv=p=0 rv_chunk_*.mp4
       - name: upload chunk
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |
-          for t in 1 2 3 4 5; do gh release upload $REL tr_chunk_*.mp4 --clobber -R ${{ github.repository }} && break; sleep 15; done
+          for t in 1 2 3 4 5; do gh release upload $REL rv_chunk_*.mp4 --clobber -R ${{ github.repository }} && break; sleep 15; done
   join:
     needs: chunk
     runs-on: ubuntu-latest
@@ -55,16 +55,16 @@ jobs:
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |
           mkdir chunks
-          gh release download $REL -p 'tr_chunk_*.mp4' -D chunks -R ${{ github.repository }}
+          gh release download $REL -p 'rv_chunk_*.mp4' -D chunks -R ${{ github.repository }}
           ls chunks | wc -l
       - name: join and add the levelled mix
         run: |
           sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg
           ls chunks | sort | sed 's/^/file chunks\//' > list.txt
-          ffmpeg -v error -f concat -safe 0 -i list.txt -i public/mix.flac -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -shortest -movflags +faststart tripura_4k60.mp4
-          ls -la tripura_4k60.mp4
+          ffmpeg -v error -f concat -safe 0 -i list.txt -i public/mix.flac -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -shortest -movflags +faststart ravana_4k60.mp4
+          ls -la ravana_4k60.mp4
       - name: upload the video (split if over the 2 GB asset limit)
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |
-          F=tripura_4k60.mp4
+          F=ravana_4k60.mp4
           if [ $(stat -c %s $F) -gt 2000000000 ]; then split -b 1900M -d $F $F.part; gh release upload $REL $F.part* --clobber -R ${{ github.repository }}; else gh release upload $REL $F --clobber -R ${{ github.repository }}; fi
